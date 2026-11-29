@@ -19,9 +19,18 @@
  * The web app URL stays the same.
  */
 
-// Who gets an email for each new sign-up. Leave empty to email the Google account that owns this sheet.
-// To add more people, separate addresses with commas.
+// Who gets an email for each new sign-up, besides the Google account that owns this sheet (it always
+// gets one). Separate addresses with commas. The owner is emailed directly because the alerts are
+// sent from the owner's own Gmail, and Gmail hides your own sent mail when a forward brings it back.
 var ALERT_EMAILS = 'team@vettedtrain.com';
+
+function alertRecipients() {
+  var list = ALERT_EMAILS.split(',').concat([Session.getEffectiveUser().getEmail()]);
+  var seen = {};
+  return list.map(function (a) { return String(a || '').trim(); })
+    .filter(function (a) { var k = a.toLowerCase(); if (!a || seen[k]) return false; seen[k] = true; return true; })
+    .join(', ');
+}
 
 var COACH_COLUMNS = [
   ['submittedAt', 'Submitted at'],
@@ -168,7 +177,7 @@ function json(obj) {
 
 function sendAlert(d) {
   try {
-    var to = ALERT_EMAILS || Session.getEffectiveUser().getEmail();
+    var to = alertRecipients();
     if (!to) return;
     var url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
     var subject, lines;
@@ -275,7 +284,7 @@ function statusDropdown(sheet, values) {
 function testAlert() {
   sendAlert({ type: 'client_request', name: 'Test alert', phone: '(000) 000-0000', email: 'test@example.com',
     goal: 'This is a test', train: 'Boxing', zip: 'North Park', format: '1:1', availability: 'Weekends · Midday' });
-  SpreadsheetApp.getUi().alert('Test alert sent to ' + (ALERT_EMAILS || Session.getEffectiveUser().getEmail()) + '. Check your inbox (and spam folder).');
+  SpreadsheetApp.getUi().alert('Test alert sent to ' + alertRecipients() + '. Check your inbox (and spam folder).');
 }
 
 /* ───────────────────────── Coach suggestions ───────────────────────── */
