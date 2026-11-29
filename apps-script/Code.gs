@@ -1,5 +1,5 @@
 /**
- * Vetted — runs inside the "Vetted Sign-ups" Google Sheet.
+ * VettedTrain — runs inside the "Vetted Sign-ups" Google Sheet.
  *   - Saves coach applications and client requests from the website, each to its own tab:
  *     "Applications" and "Client Requests".
  *   - Emails you when a new one arrives.
@@ -21,7 +21,7 @@
 
 // Who gets an email for each new sign-up. Leave empty to email the Google account that owns this sheet.
 // To add more people, separate addresses with commas.
-var ALERT_EMAILS = '';
+var ALERT_EMAILS = 'team@vettedtrain.com';
 
 var COACH_COLUMNS = [
   ['submittedAt', 'Submitted at'],
@@ -47,6 +47,8 @@ var COACH_COLUMNS = [
   ['gear', 'Equipment'],
   ['heard', 'Heard about us'],
   ['consent', 'Screening consent'],
+  ['coachesAt', 'Coaches at now'],
+  ['more', 'Anything else'],
   // Filled in by you during vetting:
   ['callDone', 'Intro call done'],
   ['bgCheck', 'Background check'],
@@ -106,16 +108,7 @@ function doPost(e) {
     data.submittedAt = new Date();
     data.status = 'New';
 
-    var sheet = getSheet(form);
-    var row = form.columns.map(function (c) {
-      var v = data[c[0]];
-      if (v === undefined || v === null) return '';
-      v = String(v).slice(0, 2000);
-      // Stop text that starts with = + - @ being run as a spreadsheet formula.
-      return /^[=+\-@]/.test(v) ? "'" + v : v;
-    });
-    row[0] = data.submittedAt;
-    sheet.appendRow(row);
+    appendByHeader(getSheet(form), form, data);
     lock.releaseLock();
     sendAlert(data);
     return json({ ok: true });
@@ -141,6 +134,32 @@ function getSheet(form) {
   return sheet;
 }
 
+// Writes each answer under the column whose header matches, so the sheet keeps working when the
+// forms gain or drop questions. A header that's missing is added at the end of row 1.
+function appendByHeader(sheet, form, data) {
+  var h = headerIndex(sheet);
+  form.columns.forEach(function (c) {
+    if (!h[c[1]]) {
+      var col = sheet.getLastColumn() + 1;
+      sheet.getRange(1, col).setValue(c[1]).setFontWeight('bold');
+      h[c[1]] = col;
+    }
+  });
+  var row = [];
+  for (var i = 0; i < sheet.getLastColumn(); i++) row.push('');
+  form.columns.forEach(function (c) {
+    var v = data[c[0]];
+    if (v === undefined || v === null) return;
+    if (!(v instanceof Date)) {
+      v = String(v).slice(0, 2000);
+      // Stop text that starts with = + - @ being run as a spreadsheet formula.
+      if (/^[=+\-@]/.test(v)) v = "'" + v;
+    }
+    row[h[c[1]] - 1] = v;
+  });
+  sheet.appendRow(row);
+}
+
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -153,26 +172,25 @@ function sendAlert(d) {
     if (!to) return;
     var url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
     var subject, lines;
+    var opt = function (label, v) { return v ? label + ': ' + v : null; };
     if (d.type === 'client_request') {
       subject = 'New client request: ' + d.name + (d.zip ? ' (' + d.zip + ')' : '');
       lines = [
         'Name: ' + d.name,
-        'Phone: ' + d.phone + (d.textOk === 'Yes' ? '  (OK to text)' : '  (no texts)'),
+        'Phone: ' + d.phone,
         'Email: ' + d.email,
         '',
-        'Goal: ' + d.goal,
-        'Wants to train: ' + d.train + ' · ' + d.level,
-        'Where: ' + d.where + ' · zip ' + d.zip,
-        'Format: ' + d.format,
-        'When: ' + d.availability + ' · ' + d.often,
-        'Coach preference: ' + d.coachPref,
-        d.injuries ? 'Injuries / notes: ' + d.injuries : '',
+        opt('Wants to train', d.train),
+        opt('Goal', d.goal),
+        opt('Area', d.zip),
+        opt('Who', d.format),
+        opt('When', d.availability),
+        opt('Heard about us', d.heard),
         '',
         'Open the sheet, click their row on the Client Requests tab, then Vetted → Suggest coaches.'
       ];
     } else {
       subject = 'New coach application: ' + d.name;
-      var opt = function (label, v) { return v ? label + ': ' + v : null; };
       lines = [
         'Name: ' + d.name,
         'Phone: ' + d.phone,
@@ -180,16 +198,21 @@ function sendAlert(d) {
         opt('Instagram', d.instagram),
         '',
         opt('Coaches', d.disciplines),
-        opt('Trains at', d.locations),
-        opt('Area', d.areas),
+        opt('Years coaching', d.years),
         opt('Certified', d.certs),
-        opt('Gender', d.gender),
+        opt('Coaches at now', d.coachesAt),
+        opt('Travels to', d.areas),
+        opt('Usual rate', d.rate),
+        opt('Liability insurance', d.insurance),
+        opt('Anything else', d.more),
         '',
         'Text them to set up the intro call. When they pass screening, set their Status to Approved on the Applications tab.'
       ];
     }
     lines.push('', url);
-    MailApp.sendEmail(to, subject, lines.filter(function (l) { return l !== null; }).join('\n'));
+    var msg = { to: to, subject: subject, body: lines.filter(function (l) { return l !== null; }).join('\n') };
+    if (d.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) msg.replyTo = d.email;
+    MailApp.sendEmail(msg);
   } catch (err) {
     console.error('Alert email failed: ' + err);
   }
@@ -250,9 +273,8 @@ function statusDropdown(sheet, values) {
 }
 
 function testAlert() {
-  sendAlert({ type: 'client_request', name: 'Test alert', phone: '(000) 000-0000', textOk: 'Yes', email: 'test@example.com',
-    goal: 'This is a test', train: 'Boxing', level: 'Brand new', where: 'Park or beach', zip: '00000',
-    format: 'Just me (1-on-1)', availability: 'Sat Midday', often: 'Once a week', coachPref: 'No preference' });
+  sendAlert({ type: 'client_request', name: 'Test alert', phone: '(000) 000-0000', email: 'test@example.com',
+    goal: 'This is a test', train: 'Boxing', zip: 'North Park', format: '1:1', availability: 'Weekends · Midday' });
   SpreadsheetApp.getUi().alert('Test alert sent to ' + (ALERT_EMAILS || Session.getEffectiveUser().getEmail()) + '. Check your inbox (and spam folder).');
 }
 
@@ -320,7 +342,7 @@ function matchCoach(client, coach, miles) {
   else if (places.length) r.good.push('Trains at ' + places.join(', ').toLowerCase());
 
   // Group sessions
-  if (/Small group/.test(String(client['Format'] || ''))) {
+  if (/Small group|friends/i.test(String(client['Format'] || ''))) {
     var formats = String(coach['Formats'] || '');
     if (!formats) r.warn.push('Ask if they coach small groups');
     else if (!/Small group/.test(formats)) r.blockers.push('Doesn\'t do small groups');

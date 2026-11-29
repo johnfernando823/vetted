@@ -1,16 +1,20 @@
-# Vetted
+# VettedTrain
 
-The Vetted website: a home page, a client request form, and a coach application form. Both forms save answers to a Google Sheet.
+The VettedTrain website (vettedtrain.com): a client home page with the "Get matched" form, and a coach page with the "Apply to join" form. Both forms save to a Google Sheet, and each sign-up emails team@vettedtrain.com.
 
 | Page | File |
 | --- | --- |
-| Home | `index.html` |
-| Client request ("Find a coach") | `request.html` |
-| Coach application | `apply.html` |
-| Settings (form link, client form link) | `assets/config.js` |
-| Google Sheet connector | `apps-script/Code.gs` |
+| Client home page and "Get matched" form (`/`) | `index.html` |
+| Coach page and "Apply to join" form (`/coaches`, linked only from the footer) | `coaches/index.html` |
+| Old links `/request.html` and `/apply.html` | redirect to the pages above |
+| Settings (form link, contact email, Instagram link) | `assets/config.js` |
+| "Meet the coaches" cards (hidden until a coach is listed) | `assets/coaches.js` |
+| Form sending, shared by both pages | `assets/signup-form.js` |
+| Google Sheet connector and alert emails | `apps-script/Code.gs` |
 
-No client or coach data is stored in this repo. Sign-ups go to the **Vetted Sign-ups** Google Sheet: coach applications on the *Applications* tab, client requests on the *Client Requests* tab.
+No client or coach data is stored in this repo. Sign-ups go to the **Vetted Sign-ups** Google Sheet: coach applications on the *Applications* tab, client requests on the *Client Requests* tab. The script writes each answer under the column with the matching header and adds any missing header to row 1, so changing the forms doesn't shift columns.
+
+**Wording rules for the site:** VettedTrain is a referral agency and coaches are independent. Never say "hire", "employ", "our staff" or "work for us"; say "join" or "apply" and "coaches on VettedTrain". Coaches set their own rates, hours and clients. No coach rates or fees on the client page. No made-up testimonials, review counts or client numbers.
 
 ## Setup
 

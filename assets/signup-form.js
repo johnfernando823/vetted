@@ -1,0 +1,95 @@
+// VettedTrain — one script for both sign-up forms (client "Get matched" and coach "Apply to join").
+// A form opts in with data-signup="client_request" or data-signup="coach_application".
+// Every input's name is the key the Google Sheet script expects (see apps-script/Code.gs).
+// Ticked checkboxes that share a name are joined with ", ".
+(function () {
+  var cfg = window.VETTED_CONFIG || {};
+  var endpoint = (cfg.formEndpoint || "").trim();
+
+  document.querySelectorAll("form[data-signup]").forEach(setup);
+
+  function setup(form) {
+    var type = form.getAttribute("data-signup");
+    var btn = form.querySelector("button[type=submit]");
+    var btnText = btn.textContent;
+    var sendErr = form.querySelector(".err-send");
+    var doneView = document.getElementById(form.getAttribute("data-done"));
+
+    function valid(field) {
+      if (field.dataset.group) return field.querySelectorAll("input:checked").length > 0;
+      var el = field.querySelector("input, select, textarea");
+      var v = el.value.trim();
+      if (!v) return false;
+      if (field.hasAttribute("data-phone")) return v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length === 10;
+      if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      return true;
+    }
+
+    function recheck(e) {
+      var f = e.target.closest("[data-req]");
+      if (f && f.classList.contains("invalid") && valid(f)) f.classList.remove("invalid");
+    }
+    form.addEventListener("change", recheck);
+    form.addEventListener("input", recheck);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var first = null;
+      form.querySelectorAll("[data-req]").forEach(function (f) {
+        var ok = valid(f);
+        f.classList.toggle("invalid", !ok);
+        if (!ok && !first) first = f;
+      });
+      if (first) {
+        first.scrollIntoView({ block: "center" });
+        var el = first.querySelector("input, select, textarea");
+        if (el) el.focus({ preventScroll: true });
+        return;
+      }
+      send();
+    });
+
+    function collect() {
+      var fd = new FormData(form);
+      var data = { type: type };
+      Array.from(new Set(Array.from(fd.keys()))).forEach(function (k) {
+        data[k] = fd.getAll(k).map(function (v) { return String(v).trim(); }).filter(String).join(", ");
+      });
+      // Client form: days and times are asked separately but stored together, e.g. "Weekdays, Sat · Evening".
+      if ("days" in data || "times" in data) {
+        data.availability = [data.days, data.times].filter(Boolean).join(" · ");
+        delete data.days; delete data.times;
+      }
+      return data;
+    }
+
+    function send() {
+      sendErr.hidden = true;
+      if (!endpoint) { showError("This form isn't connected yet, so it wasn't sent."); return; }
+      var data = collect();
+      btn.disabled = true; btn.textContent = "Sending…";
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("rejected");
+          form.hidden = true;
+          doneView.hidden = false;
+          doneView.scrollIntoView({ block: "center" });
+        })
+        .catch(function () { showError("That didn't send. Check your connection and try again."); })
+        .finally(function () { btn.disabled = false; btn.textContent = btnText; });
+    }
+
+    function showError(msg) {
+      var c = cfg.contactEmail ? " If it keeps happening, email " + cfg.contactEmail + "." : "";
+      sendErr.textContent = msg + c;
+      sendErr.hidden = false;
+    }
+  }
+
+  // Footer: Instagram link appears once it's set in config.js.
+  document.querySelectorAll("[data-instagram]").forEach(function (a) {
+    if (cfg.instagramUrl) { a.href = cfg.instagramUrl; a.hidden = false; }
+  });
+  document.querySelectorAll("[data-year]").forEach(function (s) { s.textContent = new Date().getFullYear(); });
+})();
