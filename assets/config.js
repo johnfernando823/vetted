@@ -10,5 +10,5 @@ window.VETTED_CONFIG = {
 
   // VettedTrain's Instagram profile, e.g. "https://www.instagram.com/vettedtrain/".
   // The footer's Instagram link stays hidden until this is filled in.
-  instagramUrl: ""
+  instagramUrl: "https://www.instagram.com/vettedtrain/"
 };
