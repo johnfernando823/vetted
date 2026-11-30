@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your session · VettedTrain</title>
+<meta name="description" content="Sign the VettedTrain waiver and pay for your session.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16171a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/styles.css?v=5">
+<link rel="stylesheet" href="../assets/forms.css?v=4">
+</head>
+<body>
+<header class="top dark gutter"><div class="wrap">
+  <a class="brand" href="../"><span class="seal" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#16171a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VettedTrain</a>
+</div></header>
+
+<main class="book gutter"><div class="wrap">
+  <div class="intro">
+    <p class="eyebrow">Book your session</p>
+    <h1>Two quick steps and you're booked.</h1>
+    <p>Sign the waiver once, then pay for your session. It takes about three minutes.</p>
+  </div>
+
+  <ol class="bsteps" aria-label="Steps">
+    <li id="stepSign" class="now"><span class="dot">1</span>Sign the waiver</li>
+    <li id="stepPay"><span class="dot">2</span>Pay</li>
+  </ol>
+
+  <form id="waiverForm" data-signup="waiver" data-done="payView" novalidate>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="waiverVersion" value="2026-11-30">
+    <input type="hidden" name="paymentOption" id="paymentOption">
+    <input type="hidden" name="userAgent" id="userAgent">
+
+    <fieldset>
+      <legend><span class="sec-head"><span class="sec-num">01</span><span class="sec-title">About you</span></span></legend>
+      <div class="field" data-req><label class="lbl" for="name">Full legal name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your full name.</span></div>
+      <div class="row">
+        <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter your email.</span></div>
+        <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142"><span class="err">Enter a 10-digit phone number.</span></div>
+      </div>
+      <div class="field"><label class="lbl" for="participant">Signing for someone under 18? <span class="opt">optional</span></label><input id="participant" name="participant" type="text" placeholder="Their full name. Leave empty if you're the one training."><span class="hint">If so, you must be their parent or legal guardian, and you sign for them below.</span></div>
+      <div class="row">
+        <div class="field" data-req><label class="lbl" for="emergencyName">Emergency contact name</label><input id="emergencyName" name="emergencyName" type="text"><span class="err">Enter an emergency contact.</span></div>
+        <div class="field" data-req data-phone><label class="lbl" for="emergencyPhone">Emergency contact phone</label><input id="emergencyPhone" name="emergencyPhone" type="tel"><span class="err">Enter a 10-digit phone number.</span></div>
+      </div>
+      <div class="field"><label class="lbl" for="health">Injuries or health conditions your coach should know about <span class="opt">optional</span></label><textarea id="health" name="health" placeholder="e.g. old knee injury, asthma, pregnant, recent surgery"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="sec-head"><span class="sec-num">02</span><span class="sec-title">Waiver and release</span></span></legend>
+      <p class="sec-sub">Please read it in full. It affects your legal rights.</p>
+      <div class="waiver" tabindex="0" role="region" aria-label="Waiver text">
+        <h3>Participant Waiver, Release of Liability and Assumption of Risk</h3>
+        <p>In exchange for being allowed to take part in training sessions arranged through VettedTrain, I agree to the following. "I" and "me" include the person training, and, if I am signing for someone under 18, both of us.</p>
+        <p><b>1. The activity.</b> Sessions may include boxing, Muay Thai, kickboxing, pad work, bag work, partner drills, light sparring, strength training, conditioning and other exercise, at a home, a building gym, a park, a beach or another location.</p>
+        <p><b>2. I understand the risks.</b> These activities carry inherent risks, including strains, sprains, cuts, bruises, broken bones, dislocations, concussion and other head injuries, heat illness, heart attack, and in rare cases permanent disability or death. Risks also come from equipment, the training location, weather, other people, and my own physical condition. I take part voluntarily and I accept all of these risks, known and unknown.</p>
+        <p><b>3. My health.</b> I confirm that I am physically able to take part, or that a doctor has cleared me to. I will tell my coach about any injury or health condition before training. I will stop and tell my coach if I feel pain, dizziness, chest pain, shortness of breath or anything else wrong. VettedTrain and its coaches do not give medical advice.</p>
+        <p><b>4. Release.</b> To the fullest extent the law allows, I release, waive and agree not to sue VettedTrain, its owners, team and contractors, and the coach who trains me (together, the "Released Parties") over any injury, illness, death, or loss or damage to property arising from or connected to my training, <b>including injury caused by the ordinary negligence of a Released Party</b>. This release does not cover gross negligence or willful misconduct.</p>
+        <p><b>5. Independent coaches.</b> I understand that coaches on VettedTrain are independent professionals, not employees of VettedTrain, and that VettedTrain does not supervise sessions.</p>
+        <p><b>6. Indemnity.</b> I agree to cover the Released Parties' costs, including reasonable legal fees, from any claim brought by me or on my behalf that this release covers.</p>
+        <p><b>7. Emergency care.</b> If I need emergency care, I allow my coach to call emergency services and get me medical treatment. I am responsible for the cost of that treatment.</p>
+        <p><b>8. Minors.</b> If I am signing for someone under 18, I am their parent or legal guardian, I agree to this waiver on their behalf and my own, and I am responsible for their following it.</p>
+        <p><b>9. General.</b> This waiver covers every session I take through VettedTrain until I withdraw it in writing. It is governed by California law. If any part is found unenforceable, the rest still applies. I have read it, I understand it, and I am signing it freely. I know I can ask questions at team@vettedtrain.com before signing.</p>
+      </div>
+
+      <label class="check" data-req data-check><input type="checkbox" name="agree" value="Yes"><span>I have read and agree to the waiver above, and I am 18 or older, or the parent or legal guardian of the participant.</span></label>
+      <span class="err check-err">Tick the box to agree.</span>
+      <label class="check"><input type="checkbox" name="textOk" value="Yes" checked><span>Text me session reminders and updates. Reply STOP any time.</span></label>
+      <div class="field" data-req data-sig><label class="lbl" for="signature">Type your full name to sign</label><input id="signature" name="signature" type="text" class="sig" autocomplete="off"><span class="err">Type the same full name you entered above.</span></div>
+      <p class="hint" id="sigDate"></p>
+
+      <div class="actions">
+        <button class="btn" type="submit">Sign and continue</button>
+        <span class="err-send" role="alert" hidden></span>
+      </div>
+    </fieldset>
+    <p class="skip"><button type="button" class="linkbtn" id="skipToPay">Already signed before? Skip to payment</button></p>
+  </form>
+
+  <section class="done" id="payView" hidden>
+    <h2 id="payTitle">Waiver signed. Last step: payment.</h2>
+    <p>We emailed you a copy. Pay securely with Stripe below.</p>
+    <div class="pay-options" id="payOptions"></div>
+    <p class="pay-empty" id="payEmpty" hidden>Online payment isn't set up for this booking yet. We'll text you a payment link before your session.</p>
+    <p class="hint">Free to cancel up to 24 hours before a session. Questions? <a href="mailto:team@vettedtrain.com">team@vettedtrain.com</a></p>
+  </section>
+</div></main>
+
+<footer class="foot gutter"><div class="wrap">
+  <span>© <span data-year></span> VettedTrain · San Diego, CA</span>
+  <span class="links"><a data-instagram href="#" hidden>Instagram</a><a href="mailto:team@vettedtrain.com">team@vettedtrain.com</a><a href="../terms/">Terms of Use</a><a href="../privacy/">Privacy Policy</a></span>
+</div></footer>
+
+<script src="../assets/config.js?v=5"></script>
+<script src="../assets/signup-form.js?v=5"></script>
+<script src="../assets/book.js?v=1"></script>
+</body>
+</html>

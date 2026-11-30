@@ -95,9 +95,28 @@ var CLIENT_COLUMNS = [
   ['notes', 'Notes']
 ];
 
+var WAIVER_COLUMNS = [
+  ['submittedAt', 'Signed at'],
+  ['status', 'Status'],
+  ['name', 'Name'],
+  ['email', 'Email'],
+  ['phone', 'Phone'],
+  ['participant', 'Minor participant'],
+  ['emergencyName', 'Emergency contact'],
+  ['emergencyPhone', 'Emergency phone'],
+  ['health', 'Health notes'],
+  ['agree', 'Agreed'],
+  ['signature', 'Signature'],
+  ['textOk', 'Texting OK'],
+  ['waiverVersion', 'Waiver version'],
+  ['paymentOption', 'Payment option'],
+  ['userAgent', 'Device']
+];
+
 var FORMS = {
   coach_application: { sheet: 'Applications', columns: COACH_COLUMNS, required: ['name', 'email', 'phone'] },
-  client_request: { sheet: 'Client Requests', columns: CLIENT_COLUMNS, required: ['name', 'phone', 'email', 'zip'] }
+  client_request: { sheet: 'Client Requests', columns: CLIENT_COLUMNS, required: ['name', 'phone', 'email', 'zip'] },
+  waiver: { sheet: 'Waivers', columns: WAIVER_COLUMNS, required: ['name', 'email', 'phone', 'signature', 'agree', 'emergencyName', 'emergencyPhone'] }
 };
 
 function doPost(e) {
@@ -115,11 +134,13 @@ function doPost(e) {
     }
 
     data.submittedAt = new Date();
-    data.status = 'New';
+    data.status = data.type === 'waiver' ? 'Signed' : 'New';
 
     appendByHeader(getSheet(form), form, data);
+    if (data.type === 'waiver') markWaiverSigned(data);
     lock.releaseLock();
     sendAlert(data);
+    if (data.type === 'waiver') sendWaiverCopy(data);
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: 'server' });
@@ -173,6 +194,60 @@ function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/* ───────────────────────── Waivers ───────────────────────── */
+
+// Sets "Waiver signed" on the client's Client Requests row (matched by email) to the signing date.
+function markWaiverSigned(d) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Client Requests');
+    if (!sheet || sheet.getLastRow() < 2) return;
+    var h = headerIndex(sheet);
+    if (!h['Email'] || !h['Waiver signed']) return;
+    var emails = sheet.getRange(2, h['Email'], sheet.getLastRow() - 1, 1).getValues();
+    var want = String(d.email).trim().toLowerCase();
+    for (var i = emails.length - 1; i >= 0; i--) {
+      if (String(emails[i][0]).trim().toLowerCase() === want) {
+        sheet.getRange(i + 2, h['Waiver signed']).setValue('Yes, ' + Utilities.formatDate(d.submittedAt, Session.getScriptTimeZone(), 'MMM d, yyyy'));
+        return;
+      }
+    }
+  } catch (err) {
+    console.error('Marking waiver failed: ' + err);
+  }
+}
+
+// Emails the signer a copy of what they signed.
+function sendWaiverCopy(d) {
+  try {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return;
+    var when = Utilities.formatDate(d.submittedAt, Session.getScriptTimeZone(), "MMMM d, yyyy 'at' h:mm a z");
+    MailApp.sendEmail({
+      to: d.email,
+      replyTo: ALERT_EMAILS.split(',')[0].trim(),
+      name: 'VettedTrain',
+      subject: 'Your signed VettedTrain waiver',
+      body: [
+        'Hi ' + d.name.split(' ')[0] + ',',
+        '',
+        'Thanks for signing. This is your copy for your records.',
+        '',
+        'Signed by: ' + d.name + ' (typed signature: ' + d.signature + ')',
+        d.participant ? 'For participant: ' + d.participant : null,
+        'Signed on: ' + when,
+        'Waiver version: ' + (d.waiverVersion || ''),
+        '',
+        'You can read the full waiver at https://vettedtrain.com/book/',
+        '',
+        'Questions? Just reply to this email.',
+        '',
+        'VettedTrain'
+      ].filter(function (l) { return l !== null; }).join('\n')
+    });
+  } catch (err) {
+    console.error('Waiver copy failed: ' + err);
+  }
+}
+
 /* ───────────────────────── Alerts ───────────────────────── */
 
 function sendAlert(d) {
@@ -182,7 +257,20 @@ function sendAlert(d) {
     var url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
     var subject, lines;
     var opt = function (label, v) { return v ? label + ': ' + v : null; };
-    if (d.type === 'client_request') {
+    if (d.type === 'waiver') {
+      subject = 'Waiver signed: ' + d.name + (d.participant ? ' (for ' + d.participant + ')' : '');
+      lines = [
+        'Name: ' + d.name,
+        'Phone: ' + d.phone,
+        'Email: ' + d.email,
+        opt('Minor participant', d.participant),
+        'Emergency contact: ' + d.emergencyName + ', ' + d.emergencyPhone,
+        opt('Health notes', d.health),
+        opt('Payment option', d.paymentOption),
+        '',
+        'Check Stripe for their payment, then tell their coach about any health notes.'
+      ];
+    } else if (d.type === 'client_request') {
       subject = 'New client request: ' + d.name + (d.zip ? ' (' + d.zip + ')' : '');
       lines = [
         'Name: ' + d.name,

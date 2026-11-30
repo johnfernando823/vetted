@@ -17,10 +17,16 @@
 
     function valid(field) {
       if (field.dataset.group) return field.querySelectorAll("input:checked").length > 0;
+      if (field.hasAttribute("data-check")) return field.querySelector("input").checked;
       var el = field.querySelector("input, select, textarea");
       var v = el.value.trim();
       if (!v) return false;
       if (field.hasAttribute("data-phone")) return v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length === 10;
+      if (field.hasAttribute("data-sig")) {
+        var norm = function (x) { return x.toLowerCase().replace(/[^a-z]/g, ""); };
+        var nm = form.querySelector("[name=name]");
+        return !nm || norm(v) === norm(nm.value);
+      }
       if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
       return true;
     }
@@ -74,6 +80,7 @@
           if (!res || !res.ok) throw new Error("rejected");
           form.hidden = true;
           doneView.hidden = false;
+          form.dispatchEvent(new CustomEvent("signup:sent", { detail: data }));
           doneView.scrollIntoView({ block: "center" });
         })
         .catch(function () { showError("That didn't send. Check your connection and try again."); })

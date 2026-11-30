@@ -83,3 +83,30 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .summary dd { margin: 0; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: no-preference) { .chip span, .slot span { transition: background .12s, border-color .12s; } }
+
+/* /book: waiver + payment */
+main.book .wrap { max-width: 720px; padding-bottom: 72px; }
+main.book .intro { padding-bottom: 20px; }
+.bsteps { list-style: none; display: flex; gap: 22px; margin: 0 0 22px; padding: 0; font-size: 14px; color: var(--muted); }
+.bsteps li { display: flex; align-items: center; gap: 8px; }
+.bsteps .dot { width: 24px; height: 24px; }
+.bsteps li.now { color: var(--ink); font-weight: 600; }
+.bsteps li.now .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.bsteps li.done-step .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+.waiver { max-height: 340px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 16px 18px; font-size: 13.5px; line-height: 1.6; }
+.waiver h3 { font-family: var(--display); font-size: 16px; margin: 0 0 10px; }
+.waiver p { margin: 0 0 10px; }
+.waiver p:last-child { margin: 0; }
+.check-err { margin-top: -10px; }
+.invalid + .check-err { display: block; }
+.invalid.check span { color: var(--warn); }
+input.sig { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; }
+.skip { margin: 0; }
+.pay-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+a.pay { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; }
+a.pay:hover { border-color: var(--ink); }
+a.pay b { display: block; font-size: 16px; }
+a.pay small { color: var(--muted); font-size: 13.5px; }
+a.pay .price { font-family: var(--display); font-weight: 800; font-size: 22px; white-space: nowrap; }
+a.pay .price::after { content: " →"; font-family: var(--body); font-weight: 400; color: var(--brass); }
+.pay-empty { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; color: var(--ink) !important; }
