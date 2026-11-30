@@ -146,6 +146,19 @@ footer.foot { margin-top: 0; }
           <div class="field" data-req><label class="lbl" for="coachesAt">Where do you coach now?</label><input id="coachesAt" name="coachesAt" type="text" placeholder="Gym name, or independent"><span class="err">Tell us where you coach now.</span></div>
           <div class="field" data-req><label class="lbl" for="areas">Areas of San Diego you'll travel to</label><input id="areas" name="areas" type="text" placeholder="e.g. North Park, Hillcrest, Mission Beach, 92104"><span class="err">List the areas you'll cover.</span></div>
           <div class="field" data-req><label class="lbl" for="rate">Your usual rate per session</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. $90" style="max-width:200px"><span class="err">Enter your usual rate.</span></div>
+          <div class="field" data-group="days"><span class="lbl" id="cdaysL">Days you're usually free <span class="opt">optional</span></span>
+            <div class="chips" role="group" aria-labelledby="cdaysL">
+              <label class="chip"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
+              <label class="chip"><input type="checkbox" name="days" value="Weekends"><span>Weekends</span></label>
+            </div></div>
+          <div class="field" data-group="times"><span class="lbl" id="ctimesL">Times you're usually free <span class="opt">optional</span></span>
+            <div class="chips" role="group" aria-labelledby="ctimesL">
+              <label class="chip"><input type="checkbox" name="times" value="Early morning"><span>Early morning</span></label>
+              <label class="chip"><input type="checkbox" name="times" value="Midday"><span>Midday</span></label>
+              <label class="chip"><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
+            </div></div>
+          <div class="field"><label class="lbl" for="radius">How far will you travel? <span class="opt">optional</span></label>
+            <select id="radius" name="radius"><option value="">Choose one</option><option>Up to 5 miles</option><option>Up to 10 miles</option><option>Up to 20 miles</option><option>Anywhere in the county</option></select></div>
           <div class="field" data-req data-group="insurance"><span class="lbl" id="insL">Do you have liability insurance?</span>
             <div class="chips" role="radiogroup" aria-labelledby="insL">
               <label class="chip"><input type="radio" name="insurance" value="Yes"><span>Yes</span></label>
@@ -173,6 +186,6 @@ footer.foot { margin-top: 0; }
 </div></footer>
 
 <script src="../assets/config.js?v=4"></script>
-<script src="../assets/signup-form.js?v=3"></script>
+<script src="../assets/signup-form.js?v=4"></script>
 </body>
 </html>

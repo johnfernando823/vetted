@@ -213,6 +213,8 @@ function sendAlert(d) {
         opt('Travels to', d.areas),
         opt('Usual rate', d.rate),
         opt('Liability insurance', d.insurance),
+        opt('Free', d.availability),
+        opt('Travels up to', d.radius),
         opt('Anything else', d.more),
         '',
         'Text them to set up the intro call. When they pass screening, set their Status to Approved on the Applications tab.'
@@ -368,12 +370,20 @@ function matchCoach(client, coach, miles) {
     r.score += Math.max(0, 20 - 2 * miles);
   }
 
-  // Shared times
-  var cTimes = list(client['Availability']);
-  var kTimes = list(coach['Availability']);
-  var shared = cTimes.filter(function (t) { return kTimes.indexOf(t) >= 0; });
-  if (shared.length) { r.good.push(shared.length + ' shared time' + (shared.length > 1 ? 's' : '') + ': ' + shared.slice(0, 4).join(', ') + (shared.length > 4 ? '…' : '')); r.score += 10 * Math.min(shared.length, 6); }
-  else if (cTimes.length) { r.warn.push('No shared times'); r.score -= 20; }
+  // Shared times: overlap on both days (weekdays / weekends) and times of day.
+  var cA = availParts(client['Availability']);
+  var kA = availParts(coach['Availability']);
+  if (!cA.days.length && !cA.times.length) {
+    // Client didn't say when; nothing to compare.
+  } else if (!kA.days.length && !kA.times.length) {
+    r.warn.push('Ask when they\'re free');
+  } else {
+    var dBoth = overlap(cA.days, kA.days), tBoth = overlap(cA.times, kA.times);
+    if (dBoth.length && tBoth.length) {
+      r.good.push('Both free: ' + dBoth.join(', ') + ', ' + tBoth.join(', ').toLowerCase());
+      r.score += 10 * Math.min(dBoth.length * tBoth.length, 6);
+    } else { r.warn.push('No shared times'); r.score -= 20; }
+  }
 
   // What they train
   var train = list(client['Wants to train']);
@@ -395,6 +405,20 @@ function matchCoach(client, coach, miles) {
   r.score = Math.round(r.score);
   return r;
 }
+
+/** Reads availability text, new style ("Weekends · Evening") or the old grid ("Sat Midday, Mon Evening"). */
+function availParts(v) {
+  v = String(v || '');
+  var days = [], times = [];
+  if (/Weekdays|\b(Mon|Tue|Wed|Thu|Fri)/.test(v)) days.push('Weekdays');
+  if (/Weekends|\b(Sat|Sun)/.test(v)) days.push('Weekends');
+  if (/Early/.test(v)) times.push('Early morning');
+  if (/Midday/.test(v)) times.push('Midday');
+  if (/Evening/.test(v)) times.push('Evening');
+  return { days: days, times: times };
+}
+
+function overlap(a, b) { return a.filter(function (x) { return b.indexOf(x) >= 0; }); }
 
 function renderSuggestions(client, rowNum, results, approvedCount) {
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
