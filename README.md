@@ -6,6 +6,7 @@ The VettedTrain website (vettedtrain.com): a client home page with the "Get matc
 | --- | --- |
 | Client home page and "Get matched" form (`/`) | `index.html` |
 | Coach page and "Apply to join" form (`/coaches`, linked only from the footer) | `coaches/index.html` |
+| Terms of Use (`/terms`) and Privacy Policy (`/privacy`), linked from every footer | `terms/index.html`, `privacy/index.html` |
 | Old links `/request.html` and `/apply.html` | redirect to the pages above |
 | Settings (form link, contact email, Instagram link) | `assets/config.js` |
 | "Meet the coaches" cards (hidden until a coach is listed) | `assets/coaches.js` |

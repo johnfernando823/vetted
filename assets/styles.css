@@ -80,3 +80,17 @@ footer.foot .legal { display: block; border-top: 1px solid var(--line); padding-
 footer.foot .legal p { margin: 0 0 10px; max-width: 90ch; }
 footer.foot .legal p:last-child { margin-bottom: 0; }
 header.top.dark nav.links a.btn.light { color: var(--ink); }
+
+/* Legal pages (terms/, privacy/) */
+main.doc .wrap { max-width: 720px; padding-block: 56px 72px; }
+main.doc h1.display { font-size: clamp(36px, 6vw, 56px); margin-bottom: 8px; }
+main.doc .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+main.doc h2 { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.2; margin: 36px 0 10px; }
+main.doc p, main.doc li { font-size: 15.5px; line-height: 1.65; }
+main.doc p { margin: 0 0 14px; }
+main.doc ul { margin: 0 0 14px; padding-left: 20px; }
+main.doc li { margin-bottom: 6px; }
+main.doc .callout { margin: 8px 0 8px; padding: 14px 16px; border-left: 2px solid var(--brass); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+.consent { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--muted); }
+.dark .consent { color: var(--band-muted); }
+.dark .consent a { color: inherit; }
