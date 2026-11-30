@@ -77,7 +77,7 @@ Each week: check Stripe for payments, then pay coaches their rate by bank transf
 
 ### 5. Add a new coach
 1. They apply at **vettedtrain.com/coaches/** (a row appears on *Applications*, status **New**).
-2. Intro call, then screening: background check, CPR/First Aid card, liability insurance certificate, trial session. Tick each column as you go.
+2. Intro call, then a trial session and a background check (VettedTrain pays). Certifications are optional for combat coaches. They can start once the check clears and they've signed; CPR/First Aid and their own liability insurance are due within 30 days of their first session. Until insurance is in, give them only lower-risk sessions (strength, pads, no sparring). Tick each column as you go.
 3. Text them **vettedtrain.com/coaches/agreement/**. Signing saves to the **Coach Agreements** tab, emails them a copy, and marks *Agreement signed* on their Applications row.
 4. Get a W-9 (irs.gov/forms-pubs/about-form-w-9) and a square photo. Set their Status to **Approved**.
 5. Add them to `assets/coaches.js` (photo in `assets/coaches/`).
