@@ -76,4 +76,7 @@ header.top.dark .seal { background: var(--brass-light); }
 footer.foot a { color: var(--muted); }
 footer.foot a:hover { color: var(--ink); }
 footer.foot .links { display: flex; gap: 18px; flex-wrap: wrap; }
+footer.foot .legal { display: block; border-top: 1px solid var(--line); padding-block: 20px 32px; font-size: 12px; line-height: 1.55; }
+footer.foot .legal p { margin: 0 0 10px; max-width: 90ch; }
+footer.foot .legal p:last-child { margin-bottom: 0; }
 header.top.dark nav.links a.btn.light { color: var(--ink); }
