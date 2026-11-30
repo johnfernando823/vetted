@@ -8,6 +8,7 @@ The VettedTrain website (vettedtrain.com): a client home page with the "Get matc
 | Coach page and "Apply to join" form (`/coaches`, linked only from the footer) | `coaches/index.html` |
 | Terms of Use (`/terms`) and Privacy Policy (`/privacy`), linked from every footer | `terms/index.html`, `privacy/index.html` |
 | Booking page: client waiver, then Stripe payment (`/book`, sent to clients by text, not linked from the site) | `book/index.html`, `assets/book.js` |
+| Coach agreement, signed online by approved coaches (`/coaches/agreement`, sent by text, not linked from the site) | `coaches/agreement/index.html` |
 | Old links `/request.html` and `/apply.html` | redirect to the pages above |
 | Settings (form link, contact email, Instagram link) | `assets/config.js` |
 | "Meet the coaches" cards (hidden until a coach is listed) | `assets/coaches.js` |
@@ -73,3 +74,10 @@ When a client is ready to book, text them **vettedtrain.com/book/**. They sign t
 **After changing `Code.gs`** (this update adds the Waivers tab): paste it into Apps Script, Save, then **Deploy → Manage deployments → Edit → New version → Deploy**.
 
 Each week: check Stripe for payments, then pay coaches their rate by bank transfer.
+
+### 5. Add a new coach
+1. They apply at **vettedtrain.com/coaches/** (a row appears on *Applications*, status **New**).
+2. Intro call, then screening: background check, CPR/First Aid card, liability insurance certificate, trial session. Tick each column as you go.
+3. Text them **vettedtrain.com/coaches/agreement/**. Signing saves to the **Coach Agreements** tab, emails them a copy, and marks *Agreement signed* on their Applications row.
+4. Get a W-9 (irs.gov/forms-pubs/about-form-w-9) and a square photo. Set their Status to **Approved**.
+5. Add them to `assets/coaches.js` (photo in `assets/coaches/`).

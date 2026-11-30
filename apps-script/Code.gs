@@ -113,9 +113,30 @@ var WAIVER_COLUMNS = [
   ['userAgent', 'Device']
 ];
 
+var AGREEMENT_COLUMNS = [
+  ['submittedAt', 'Signed at'],
+  ['status', 'Status'],
+  ['name', 'Name'],
+  ['email', 'Email'],
+  ['phone', 'Phone'],
+  ['rate', 'Rate (1-on-1)'],
+  ['groupRate', 'Rate (semi-private)'],
+  ['payoutMethod', 'Payout method'],
+  ['payoutHandle', 'Payout to'],
+  ['specialty', 'Specialty'],
+  ['bio', 'Bio line'],
+  ['showOnSite', 'OK to show on site'],
+  ['agree', 'Agreed'],
+  ['signature', 'Signature'],
+  ['agreementVersion', 'Agreement version'],
+  ['w9', 'W-9 received'],
+  ['notes', 'Notes']
+];
+
 var FORMS = {
   coach_application: { sheet: 'Applications', columns: COACH_COLUMNS, required: ['name', 'email', 'phone'] },
   client_request: { sheet: 'Client Requests', columns: CLIENT_COLUMNS, required: ['name', 'phone', 'email', 'zip'] },
+  coach_agreement: { sheet: 'Coach Agreements', columns: AGREEMENT_COLUMNS, required: ['name', 'email', 'phone', 'rate', 'payoutMethod', 'payoutHandle', 'signature', 'agree'] },
   waiver: { sheet: 'Waivers', columns: WAIVER_COLUMNS, required: ['name', 'email', 'phone', 'signature', 'agree', 'emergencyName', 'emergencyPhone'] }
 };
 
@@ -134,13 +155,15 @@ function doPost(e) {
     }
 
     data.submittedAt = new Date();
-    data.status = data.type === 'waiver' ? 'Signed' : 'New';
+    var signed = data.type === 'waiver' || data.type === 'coach_agreement';
+    data.status = signed ? 'Signed' : 'New';
 
     appendByHeader(getSheet(form), form, data);
-    if (data.type === 'waiver') markWaiverSigned(data);
+    if (data.type === 'waiver') markSigned('Client Requests', 'Waiver signed', data);
+    if (data.type === 'coach_agreement') markSigned('Applications', 'Agreement signed', data);
     lock.releaseLock();
     sendAlert(data);
-    if (data.type === 'waiver') sendWaiverCopy(data);
+    if (signed) sendSignedCopy(data);
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: 'server' });
@@ -196,28 +219,34 @@ function json(obj) {
 
 /* ───────────────────────── Waivers ───────────────────────── */
 
-// Sets "Waiver signed" on the client's Client Requests row (matched by email) to the signing date.
-function markWaiverSigned(d) {
+// Marks the person's row on another tab (matched by email) with the signing date, e.g. "Waiver signed"
+// on Client Requests. Adds the column if it isn't there yet.
+function markSigned(sheetName, header, d) {
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Client Requests');
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(sheetName);
     if (!sheet || sheet.getLastRow() < 2) return;
     var h = headerIndex(sheet);
-    if (!h['Email'] || !h['Waiver signed']) return;
+    if (!h['Email']) return;
+    if (!h[header]) {
+      h[header] = sheet.getLastColumn() + 1;
+      sheet.getRange(1, h[header]).setValue(header).setFontWeight('bold');
+    }
     var emails = sheet.getRange(2, h['Email'], sheet.getLastRow() - 1, 1).getValues();
     var want = String(d.email).trim().toLowerCase();
     for (var i = emails.length - 1; i >= 0; i--) {
       if (String(emails[i][0]).trim().toLowerCase() === want) {
-        sheet.getRange(i + 2, h['Waiver signed']).setValue('Yes, ' + Utilities.formatDate(d.submittedAt, Session.getScriptTimeZone(), 'MMM d, yyyy'));
+        sheet.getRange(i + 2, h[header]).setValue('Yes, ' + Utilities.formatDate(d.submittedAt, Session.getScriptTimeZone(), 'MMM d, yyyy'));
         return;
       }
     }
   } catch (err) {
-    console.error('Marking waiver failed: ' + err);
+    console.error('Marking ' + header + ' failed: ' + err);
   }
 }
 
 // Emails the signer a copy of what they signed.
-function sendWaiverCopy(d) {
+function sendSignedCopy(d) {
+  var coach = d.type === 'coach_agreement';
   try {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return;
     var when = Utilities.formatDate(d.submittedAt, Session.getScriptTimeZone(), "MMMM d, yyyy 'at' h:mm a z");
@@ -225,7 +254,7 @@ function sendWaiverCopy(d) {
       to: d.email,
       replyTo: ALERT_EMAILS.split(',')[0].trim(),
       name: 'VettedTrain',
-      subject: 'Your signed VettedTrain waiver',
+      subject: coach ? 'Your signed VettedTrain Coach Agreement' : 'Your signed VettedTrain waiver',
       body: [
         'Hi ' + d.name.split(' ')[0] + ',',
         '',
@@ -234,9 +263,11 @@ function sendWaiverCopy(d) {
         'Signed by: ' + d.name + ' (typed signature: ' + d.signature + ')',
         d.participant ? 'For participant: ' + d.participant : null,
         'Signed on: ' + when,
-        'Waiver version: ' + (d.waiverVersion || ''),
+        'Version: ' + (d.waiverVersion || d.agreementVersion || ''),
         '',
-        'You can read the full waiver at https://vettedtrain.com/book/',
+        'You can read the full text at ' + (coach ? 'https://vettedtrain.com/coaches/agreement/' : 'https://vettedtrain.com/book/'),
+        coach ? '' : null,
+        coach ? 'Next: text us a square photo of yourself for the site. We\'ll ask for a W-9 before your first payout.' : null,
         '',
         'Questions? Just reply to this email.',
         '',
@@ -257,7 +288,21 @@ function sendAlert(d) {
     var url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
     var subject, lines;
     var opt = function (label, v) { return v ? label + ': ' + v : null; };
-    if (d.type === 'waiver') {
+    if (d.type === 'coach_agreement') {
+      subject = 'Coach agreement signed: ' + d.name;
+      lines = [
+        'Name: ' + d.name,
+        'Phone: ' + d.phone,
+        'Email: ' + d.email,
+        'Rate: ' + d.rate + (d.groupRate ? ' (semi-private ' + d.groupRate + ')' : ''),
+        'Payout: ' + d.payoutMethod + ', ' + d.payoutHandle,
+        opt('Specialty', d.specialty),
+        opt('Bio line', d.bio),
+        'OK to show on site: ' + (d.showOnSite ? 'Yes' : 'No'),
+        '',
+        'Next: get their W-9 and photo, set their Status to Approved on the Applications tab, and add them to assets/coaches.js.'
+      ];
+    } else if (d.type === 'waiver') {
       subject = 'Waiver signed: ' + d.name + (d.participant ? ' (for ' + d.participant + ')' : '');
       lines = [
         'Name: ' + d.name,

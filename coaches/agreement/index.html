@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coach Agreement · VettedTrain</title>
+<meta name="description" content="The agreement coaches sign before taking clients through VettedTrain.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16171a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=5">
+<link rel="stylesheet" href="../../assets/forms.css?v=4">
+</head>
+<body>
+<header class="top dark gutter"><div class="wrap">
+  <a class="brand" href="../../"><span class="seal" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#16171a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>VettedTrain</a>
+</div></header>
+
+<main class="book gutter"><div class="wrap">
+  <div class="intro">
+    <p class="eyebrow">For approved coaches</p>
+    <h1>Welcome to VettedTrain.</h1>
+    <p>Fill in your details, read the agreement, and sign. Once it's in, we can start sending you clients.</p>
+  </div>
+
+  <form data-signup="coach_agreement" data-done="agreeDone" novalidate>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="agreementVersion" value="2026-11-30">
+
+    <fieldset>
+      <legend><span class="sec-head"><span class="sec-num">01</span><span class="sec-title">Your details</span></span></legend>
+      <div class="field" data-req><label class="lbl" for="name">Full legal name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your full name.</span></div>
+      <div class="row">
+        <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="hint">Use the same email you applied with.</span><span class="err">Enter your email.</span></div>
+        <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err">Enter a 10-digit phone number.</span></div>
+      </div>
+      <div class="row">
+        <div class="field" data-req><label class="lbl" for="rate">Your rate: 1-on-1, 60 min</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. $90"><span class="err">Enter your rate.</span></div>
+        <div class="field"><label class="lbl" for="groupRate">Semi-private rate, 2 to 4 people <span class="opt">optional</span></label><input id="groupRate" name="groupRate" type="text" inputmode="decimal" placeholder="e.g. $115 for the group"></div>
+      </div>
+      <div class="row">
+        <div class="field" data-req><label class="lbl" for="payoutMethod">How should we pay you?</label>
+          <select id="payoutMethod" name="payoutMethod"><option value="">Choose one</option><option>Zelle</option><option>Venmo</option><option>Bank transfer</option></select><span class="err">Pick one.</span></div>
+        <div class="field" data-req><label class="lbl" for="payoutHandle">Zelle or Venmo phone, email or @handle</label><input id="payoutHandle" name="payoutHandle" type="text" autocapitalize="off" placeholder="For bank transfer, write &quot;send me a form&quot;"><span class="hint">Never put bank account numbers here.</span><span class="err">Tell us where to send payouts.</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="sec-head"><span class="sec-num">02</span><span class="sec-title">Your profile on the site</span></span></legend>
+      <p class="sec-sub">Shown on vettedtrain.com in the "Meet the coaches" section.</p>
+      <div class="field"><label class="lbl" for="specialty">What you coach</label><input id="specialty" name="specialty" type="text" placeholder="e.g. Boxing · Muay Thai · Strength"></div>
+      <div class="field"><label class="lbl" for="bio">One sentence about how you coach <span class="opt">optional</span></label><input id="bio" name="bio" type="text" maxlength="160" placeholder="e.g. 8 years coaching. Patient with beginners, big on technique."></div>
+      <label class="check"><input type="checkbox" name="showOnSite" value="Yes" checked><span>VettedTrain may show my first name, photo, specialty and this sentence on its website and Instagram. Text a square photo of yourself to us.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="sec-head"><span class="sec-num">03</span><span class="sec-title">Coach agreement</span></span></legend>
+      <p class="sec-sub">Plain English, on purpose. Ask us anything before you sign.</p>
+      <div class="waiver" tabindex="0" role="region" aria-label="Agreement text">
+        <h3>VettedTrain Coach Agreement</h3>
+        <p>This agreement is between VettedTrain ("we") and the coach signing below ("you").</p>
+        <p><b>1. You're independent.</b> You are an independent professional, not an employee, partner or agent of VettedTrain. You set your own rates, choose your own hours, areas and clients, and decide how to coach. You can turn down any client, for any reason, and you're free to coach elsewhere and keep your own clients. You provide your own equipment and transport.</p>
+        <p><b>2. How you get paid.</b> Clients pay VettedTrain your rate plus a booking fee that VettedTrain keeps. You keep 100% of your rate. We pay you weekly, by the method you chose above, for sessions completed the week before. If a client cancels less than 24 hours before a session or doesn't show, and we charge them, you get paid your rate for it. You can change your rate with 14 days' notice; sessions already paid for stay at the old rate.</p>
+        <p><b>3. Taxes.</b> You are responsible for your own taxes. We'll ask for a W-9 before your first payout and may send you a 1099.</p>
+        <p><b>4. Clients we introduce.</b> For 12 months after we introduce you to a client, all your sessions with that client (and anyone they bring to semi-private sessions) are booked and paid through VettedTrain. Please don't take payment from them directly or move them off the platform. If a client asks to book with you directly, send them to us. This is how VettedTrain stays in business. It does not apply to clients you found on your own.</p>
+        <p><b>5. Before every first session.</b> Check with us that the client has signed the VettedTrain waiver. If they haven't, don't start the session.</p>
+        <p><b>6. Safety.</b> Match the intensity and contact to the client's level and health. No hard sparring or head contact with beginners, and only with the client's clear agreement and proper protective gear. Stop the session if a client feels pain, dizziness, chest pain or shortness of breath. Call 911 in an emergency, then tell us.</p>
+        <p><b>7. Incidents.</b> Tell us within 24 hours about any injury, accident, complaint or property damage during a session.</p>
+        <p><b>8. Keep it current.</b> Keep your CPR/First Aid certification and your own liability insurance active the whole time you coach through VettedTrain, and send us proof when either renews. You agree to a background check, and to tell us about any arrest or charge after it.</p>
+        <p><b>9. Professional conduct.</b> Show up on time, treat clients with respect, and keep sessions professional. No harassment, drugs or alcohol, and no romantic or sexual contact with clients.</p>
+        <p><b>10. Client privacy.</b> Use client contact details and health information only to coach them. Don't share them or add clients to marketing lists.</p>
+        <p><b>11. Responsibility.</b> You are responsible for your own conduct during sessions. You agree to cover VettedTrain's costs, including reasonable legal fees, from claims caused by your negligence or misconduct, or by your breaking this agreement.</p>
+        <p><b>12. Ending it.</b> Either of us can end this agreement at any time with written notice, including by text or email. Sections 4, 10 and 11 still apply after it ends. We'll pay you for every session completed before then.</p>
+        <p><b>13. General.</b> This agreement is governed by California law. If any part is found unenforceable, the rest still applies. We may update it with 14 days' notice; if you keep coaching through VettedTrain after that, the update applies.</p>
+      </div>
+
+      <label class="check" data-req data-check><input type="checkbox" name="agree" value="Yes"><span>I have read and agree to the VettedTrain Coach Agreement above.</span></label>
+      <span class="err check-err">Tick the box to agree.</span>
+      <div class="field" data-req data-sig><label class="lbl" for="signature">Type your full name to sign</label><input id="signature" name="signature" type="text" class="sig" autocomplete="off"><span class="err">Type the same full name you entered above.</span></div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Sign agreement</button>
+        <span class="err-send" role="alert" hidden></span>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="done" id="agreeDone" hidden>
+    <h2>You're in. Welcome to VettedTrain.</h2>
+    <p>We emailed you a copy of the agreement. Next: text us a square photo of yourself for the site, and we'll be in touch with your first client.</p>
+  </section>
+</div></main>
+
+<footer class="foot gutter"><div class="wrap">
+  <span>© <span data-year></span> VettedTrain · San Diego, CA</span>
+  <span class="links"><a href="mailto:team@vettedtrain.com">team@vettedtrain.com</a><a href="../../terms/">Terms of Use</a><a href="../../privacy/">Privacy Policy</a></span>
+</div></footer>
+
+<script src="../../assets/config.js?v=5"></script>
+<script src="../../assets/signup-form.js?v=5"></script>
+</body>
+</html>
