@@ -15,8 +15,8 @@ window.VETTED_CONFIG = {
   // Payment buttons on the /book page (after the client signs the waiver). Each "url" is a Stripe
   // Payment Link: Stripe Dashboard → Payment Links → New. Options with an empty url are hidden.
   //
-  // Pricing: coaches choose their rate; the client pays that rate + 20 to 24%, set at a clean price
-  // inside that range (see the price table in README). So each coach gets their own links.
+  // Pricing: coaches choose their rate; the client pays that rate + 22%, rounded to the nearest $5
+  // (see the price table in README). So each coach gets their own links.
   //
   // Text a client one option with vettedtrain.com/book/?pay=<key>, e.g. ?pay=john-single
   // Without ?pay=, the page shows only options marked listed: true.
