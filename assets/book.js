@@ -4,8 +4,9 @@
   var cfg = window.VETTED_CONFIG || {};
   var all = (cfg.payments || []).filter(function (p) { return p && p.url; });
   var key = new URLSearchParams(location.search).get("pay");
-  var options = key ? all.filter(function (p) { return p.key === key; }) : all;
-  if (key && !options.length) options = all;
+  var listed = all.filter(function (p) { return p.listed; });
+  var options = key ? all.filter(function (p) { return p.key === key; }) : listed;
+  if (key && !options.length) options = listed;
 
   var form = document.getElementById("waiverForm");
   var payView = document.getElementById("payView");

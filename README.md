@@ -63,12 +63,25 @@ Every new client request or coach application emails the sheet's owner. To email
 ### 4. Take bookings: waiver and payment (`/book`)
 When a client is ready to book, text them **vettedtrain.com/book/**. They sign the waiver, which saves to the **Waivers** tab, emails them a copy, emails you an alert, and fills in *Waiver signed* on their *Client Requests* row. Then they see payment buttons.
 
+**Pricing:** coaches choose their rate and keep 100% of it. Clients pay the rate plus a 30% booking fee, rounded to the nearest $5. New clients can get a $99 first session with any coach; VettedTrain covers the gap.
+
+| Coach rate | Client pays (single) | 8-pack (8 × single) | VettedTrain keeps per session, before Stripe's ~3% |
+| --- | --- | --- | --- |
+| $60 | $80 | $640 | $20 |
+| $75 | $100 | $800 | $25 |
+| $80 | $105 | $840 | $25 |
+| $90 | $115 | $920 | $25 |
+| $100 | $130 | $1,040 | $30 |
+| $110 | $145 | $1,160 | $35 |
+| $120 | $155 | $1,240 | $35 |
+| $150 | $195 | $1,560 | $45 |
+
 **Turn on payments (once):**
 1. Create a free account at stripe.com and connect your bank account.
-2. **Stripe Dashboard → Payment Links → New** for each option you sell (e.g. Single session $108, 8-session pack $816). Under *After payment*, you can set the confirmation page to `https://vettedtrain.com/`.
+2. **Stripe Dashboard → Payment Links → New**: one *First session* link at $99, then a single-session and an 8-pack link for each coach, priced from the table above. Under *After payment*, you can set the confirmation page to `https://vettedtrain.com/`.
 3. Paste each link into `payments` in `assets/config.js`, and set `price` to match. Options with an empty `url` are hidden; with none set, clients see "We'll text you a payment link."
 
-**Send one option only:** add `?pay=` and the option's key, e.g. `vettedtrain.com/book/?pay=pack8`.
+**Send one option:** add `?pay=` and the option's key, e.g. `vettedtrain.com/book/?pay=john-pack8`. Without `?pay=`, the page shows only the First session offer.
 **Returning clients** can tap "Already signed before? Skip to payment."
 
 **After changing `Code.gs`** (this update adds the Waivers tab): paste it into Apps Script, Save, then **Deploy → Manage deployments → Edit → New version → Deploy**.
