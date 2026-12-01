@@ -26,8 +26,8 @@ window.VETTED_CONFIG = {
     { key: "intro", listed: true, label: "First session", detail: "Intro price for new clients, any coach", price: "$99", url: "" },
 
     // One set per coach. Fill in price and url once you know their rate and have made the links.
-    { key: "john-single", label: "Session with John", detail: "One 60-minute private session", price: "", url: "" },
-    { key: "john-pack8", label: "8 sessions with John", detail: "Use within 8 weeks. Best for 2x a week.", price: "", url: "" },
+    { key: "john-single", label: "Session with John", detail: "One 60-minute private session", price: "$155", url: "" },
+    { key: "john-pack8", label: "8 sessions with John", detail: "Use within 8 weeks. Best for 2x a week.", price: "$1,240", url: "" },
     { key: "roxana-single", label: "Session with Roxana", detail: "One 60-minute private session", price: "", url: "" },
     { key: "roxana-pack8", label: "8 sessions with Roxana", detail: "Use within 8 weeks. Best for 2x a week.", price: "", url: "" }
   ]
