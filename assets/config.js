@@ -15,8 +15,8 @@ window.VETTED_CONFIG = {
   // Payment buttons on the /book page (after the client signs the waiver). Each "url" is a Stripe
   // Payment Link: Stripe Dashboard → Payment Links → New. Options with an empty url are hidden.
   //
-  // Pricing: coaches choose their rate; the client pays that rate + 30%, rounded to the nearest $5
-  // (see the price table in README). So each coach gets their own links.
+  // Pricing: coaches choose their rate; the client pays that rate + 20 to 24%, set at a clean price
+  // inside that range (see the price table in README). So each coach gets their own links.
   //
   // Text a client one option with vettedtrain.com/book/?pay=<key>, e.g. ?pay=john-single
   // Without ?pay=, the page shows only options marked listed: true.
@@ -26,8 +26,8 @@ window.VETTED_CONFIG = {
     { key: "intro", listed: true, label: "First session", detail: "Intro price for new clients, any coach", price: "$99", url: "" },
 
     // One set per coach. Fill in price and url once you know their rate and have made the links.
-    { key: "john-single", label: "Session with John", detail: "One 60-minute private session", price: "$155", url: "" },
-    { key: "john-pack8", label: "8 sessions with John", detail: "Use within 8 weeks. Best for 2x a week.", price: "$1,240", url: "" },
+    { key: "john-single", label: "Session with John", detail: "One 60-minute private session", price: "$145", url: "" },
+    { key: "john-pack8", label: "8 sessions with John", detail: "Use within 8 weeks. Best for 2x a week.", price: "$1,160", url: "" },
     { key: "roxana-single", label: "Session with Roxana", detail: "One 60-minute private session", price: "", url: "" },
     { key: "roxana-pack8", label: "8 sessions with Roxana", detail: "Use within 8 weeks. Best for 2x a week.", price: "", url: "" }
   ]

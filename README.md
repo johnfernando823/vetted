@@ -63,18 +63,21 @@ Every new client request or coach application emails the sheet's owner. To email
 ### 4. Take bookings: waiver and payment (`/book`)
 When a client is ready to book, text them **vettedtrain.com/book/**. They sign the waiver, which saves to the **Waivers** tab, emails them a copy, emails you an alert, and fills in *Waiver signed* on their *Client Requests* row. Then they see payment buttons.
 
-**Pricing:** coaches choose their rate and keep 100% of it. Clients pay the rate plus a 30% booking fee, rounded to the nearest $5. New clients can get a $99 first session with any coach; VettedTrain covers the gap.
+**Pricing:** coaches choose their rate and keep 100% of it. Clients pay the rate plus a 20 to 24% booking fee, set at a clean price inside that range. New clients can get a $99 first session with any coach; VettedTrain covers the gap.
 
-| Coach rate | Client pays (single) | 8-pack (8 × single) | VettedTrain keeps per session, before Stripe's ~3% |
-| --- | --- | --- | --- |
-| $60 | $80 | $640 | $20 |
-| $75 | $100 | $800 | $25 |
-| $80 | $105 | $840 | $25 |
-| $90 | $115 | $920 | $25 |
-| $100 | $130 | $1,040 | $30 |
-| $110 | $145 | $1,160 | $35 |
-| $120 | $155 | $1,240 | $35 |
-| $150 | $195 | $1,560 | $45 |
+| Coach rate | Client pays (single) | 8-pack (8 × single) | Fee | VettedTrain keeps per session, after Stripe's ~3% |
+| --- | --- | --- | --- | --- |
+| $60 | $72 | $576 | 20% | ~$10 |
+| $70 | $85 | $680 | 21% | ~$12 |
+| $75 | $90 | $720 | 20% | ~$12 |
+| $80 | $99 | $792 | 24% | ~$16 |
+| $85 | $105 | $840 | 24% | ~$17 |
+| $90 | $110 | $880 | 22% | ~$17 |
+| $100 | $120 | $960 | 20% | ~$16 |
+| $110 | $135 | $1,080 | 23% | ~$21 |
+| $120 | $145 | $1,160 | 21% | ~$21 |
+| $130 | $160 | $1,280 | 23% | ~$25 |
+| $150 | $185 | $1,480 | 23% | ~$25 |
 
 **Turn on payments (once):**
 1. Create a free account at stripe.com and connect your bank account.
