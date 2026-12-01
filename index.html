@@ -41,14 +41,6 @@ section[id] { scroll-margin-top: 16px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .tags li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
 
-.coach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 26px; }
-.coach { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.coach img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--accent-soft); }
-.coach div { padding: 16px 18px 18px; }
-.coach .eyebrow { margin: 0 0 4px; }
-.coach h3 { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0 0 4px; }
-.coach .line { margin: 0; color: var(--muted); font-size: 14px; }
-.coach .initials { display: grid; place-items: center; aspect-ratio: 1; background: var(--band); color: var(--brass-light); font-family: var(--display); font-weight: 800; font-stretch: 90%; font-size: clamp(48px, 9vw, 72px); letter-spacing: 0.02em; }
 
 .faq { margin-top: 22px; border-top: 1px solid var(--line); max-width: 760px; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -108,13 +100,6 @@ footer.foot { margin-top: 0; }
     <h2 class="section">A coach at your door</h2>
     <p class="lede">Private boxing, Muay Thai and strength coaching at your home, your building gym, or the beach. Gear included. Beginners welcome. 1:1 or semi-private with 2 to 4 friends.</p>
     <ul class="tags" aria-label="At a glance"><li>Boxing</li><li>Muay Thai</li><li>Strength</li><li>Gear included</li><li>Beginners welcome</li><li>1:1 or 2 to 4 friends</li></ul>
-  </div></section>
-
-  <!-- Coach cards come from assets/coaches.js. This section stays hidden until a coach is listed there. -->
-  <section class="sec gutter" id="coaches" hidden><div class="wrap">
-    <p class="eyebrow">Meet the coaches</p>
-    <h2 class="section">Hand-picked, every one</h2>
-    <div class="coach-grid" id="coachGrid"></div>
   </div></section>
 
   <section class="sec gutter" id="faq"><div class="wrap">
@@ -204,6 +189,5 @@ footer.foot { margin-top: 0; }
 
 <script src="assets/config.js?v=8"></script>
 <script src="assets/signup-form.js?v=5"></script>
-<script src="assets/coaches.js?v=4"></script>
 </body>
 </html>

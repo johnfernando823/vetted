@@ -300,7 +300,7 @@ function sendAlert(d) {
         opt('Bio line', d.bio),
         'OK to show on site: ' + (d.showOnSite ? 'Yes' : 'No'),
         '',
-        'Next: get their W-9 and photo, set their Status to Approved on the Applications tab, and add them to assets/coaches.js.'
+        'Next: get their W-9 and photo, set their Status to Approved on the Applications tab, and make their Stripe links.'
       ];
     } else if (d.type === 'waiver') {
       subject = 'Waiver signed: ' + d.name + (d.participant ? ' (for ' + d.participant + ')' : '');

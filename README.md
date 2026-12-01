@@ -11,7 +11,6 @@ The VettedTrain website (vettedtrain.com): a client home page with the "Get matc
 | Coach agreement, signed online by approved coaches (`/coaches/agreement`, sent by text, not linked from the site) | `coaches/agreement/index.html` |
 | Old links `/request.html` and `/apply.html` | redirect to the pages above |
 | Settings (form link, contact email, Instagram link) | `assets/config.js` |
-| "Meet the coaches" cards (hidden until a coach is listed) | `assets/coaches.js` |
 | Form sending, shared by both pages | `assets/signup-form.js` |
 | Google Sheet connector and alert emails | `apps-script/Code.gs` |
 
@@ -96,4 +95,4 @@ Each week: check Stripe for payments, then pay coaches their rate by bank transf
 2. Intro call, then a trial session and a background check (VettedTrain pays). Certifications are optional for combat coaches. They can start once the check clears and they've signed; CPR/First Aid and their own liability insurance are due within 30 days of their first session. Until insurance is in, give them only lower-risk sessions (strength, pads, no sparring). Tick each column as you go.
 3. Text them **vettedtrain.com/coaches/agreement/**. Signing saves to the **Coach Agreements** tab, emails them a copy, and marks *Agreement signed* on their Applications row.
 4. Get a W-9 (irs.gov/forms-pubs/about-form-w-9) and a square photo. Set their Status to **Approved**.
-5. Add them to `assets/coaches.js` (photo in `assets/coaches/`).
+5. Make their Stripe links (single and 8-pack, priced from the table above) and add them to `payments` in `assets/config.js`.
