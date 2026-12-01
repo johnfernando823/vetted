@@ -325,8 +325,10 @@ function sendAlert(d) {
         opt('Wants to train', d.train),
         opt('Goal', d.goal),
         opt('Area', d.zip),
+        opt('Where', d.where),
         opt('Who', d.format),
         opt('When', d.availability),
+        opt('How often', d.often),
         opt('Heard about us', d.heard),
         '',
         'Open the sheet, click their row on the Client Requests tab, then Vetted → Suggest coaches.'
@@ -344,6 +346,7 @@ function sendAlert(d) {
         opt('Certified', d.certs),
         opt('Coaches at now', d.coachesAt),
         opt('Travels to', d.areas),
+        opt('Trains at', d.locations),
         opt('Usual rate', d.rate),
         opt('Liability insurance', d.insurance),
         opt('Free', d.availability),
@@ -425,7 +428,7 @@ function testAlert() {
 /* ───────────────────────── Coach suggestions ───────────────────────── */
 
 var RADIUS_MILES = { 'Up to 5 miles': 5, 'Up to 10 miles': 10, 'Up to 20 miles': 20, 'Anywhere in the county': 60 };
-var PLACE_MAP = { 'My home': "Client's home", "My building's gym": 'Building gym', 'Park or beach': 'Park or beach' };
+var PLACE_MAP = { 'My home': "Client's home", "My building's gym": 'Building gym', 'Park or beach': 'Park or beach', "Coach's space": 'My own space' };
 var LEVEL_MAP = { 'Brand new': 'Beginner', 'Some experience': 'Some experience', 'Experienced': 'Experienced' };
 
 function suggestCoaches() {
@@ -482,7 +485,8 @@ function matchCoach(client, coach, miles) {
   var wants = list(client['Where']).map(function (w) { return PLACE_MAP[w] || w; });
   var offers = list(coach['Locations']);
   var places = wants.filter(function (w) { return offers.indexOf(w) >= 0; });
-  if (wants.length && !places.length) r.blockers.push('Doesn\'t train at ' + list(client['Where']).join(' / ').toLowerCase());
+  // Coaches who applied before this question was asked have no Locations; don't rule them out.
+  if (wants.length && offers.length && !places.length) r.blockers.push('Doesn\'t train at ' + list(client['Where']).join(' / ').toLowerCase());
   else if (places.length) r.good.push('Trains at ' + places.join(', ').toLowerCase());
 
   // Group sessions

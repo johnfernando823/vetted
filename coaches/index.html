@@ -138,6 +138,13 @@ footer.foot { margin-top: 0; }
           <div class="field"><label class="lbl" for="certs">Certifications <span class="opt">optional for combat coaches</span></label><input id="certs" name="certs" type="text" placeholder="e.g. NASM CPT, USA Boxing L1"></div>
           <div class="field" data-req><label class="lbl" for="coachesAt">Where do you coach now?</label><input id="coachesAt" name="coachesAt" type="text" placeholder="Gym name, or independent"><span class="err">Tell us where you coach now.</span></div>
           <div class="field" data-req><label class="lbl" for="areas">Areas of San Diego you'll travel to</label><input id="areas" name="areas" type="text" placeholder="e.g. North Park, Hillcrest, Mission Beach, 92104"><span class="err">List the areas you'll cover.</span></div>
+          <div class="field" data-req data-group="locations"><span class="lbl" id="locL">Where can you train clients?</span>
+            <div class="chips" role="group" aria-labelledby="locL">
+              <label class="chip"><input type="checkbox" name="locations" value="Client's home"><span>Client's home</span></label>
+              <label class="chip"><input type="checkbox" name="locations" value="Building gym"><span>Client's building gym</span></label>
+              <label class="chip"><input type="checkbox" name="locations" value="Park or beach"><span>Park or beach</span></label>
+              <label class="chip"><input type="checkbox" name="locations" value="My own space"><span>My own space (studio, garage gym)</span></label>
+            </div><span class="err">Pick at least one.</span></div>
           <div class="field" data-req><label class="lbl" for="rate">Your usual rate per session</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. $90" style="max-width:200px"><span class="err">Enter your usual rate.</span></div>
           <div class="field" data-group="days"><span class="lbl" id="cdaysL">Days you're usually free <span class="opt">optional</span></span>
             <div class="chips" role="group" aria-labelledby="cdaysL">

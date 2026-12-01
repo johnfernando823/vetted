@@ -106,7 +106,7 @@ footer.foot { margin-top: 0; }
     <p class="eyebrow">FAQ</p>
     <h2 class="section">Good to know</h2>
     <div class="faq">
-      <details><summary>Where do sessions happen?</summary><p>Your home, your building's gym, or a park or beach near you.</p></details>
+      <details><summary>Where do sessions happen?</summary><p>Your home, your building's gym, a park or beach near you, or your coach's own training space.</p></details>
       <details><summary>Do I need experience?</summary><p>No. Coaches on VettedTrain are chosen because they're great with beginners.</p></details>
       <details><summary>Do I need gear?</summary><p>No, your coach brings it.</p></details>
       <details><summary>What if it's not a fit?</summary><p>We'll rematch you for free after your first session.</p></details>
@@ -137,6 +137,13 @@ footer.foot { margin-top: 0; }
             </div><span class="err">Pick at least one.</span></div>
           <div class="field" data-req><label class="lbl" for="goal">Your goal</label><input id="goal" name="goal" type="text" maxlength="200" placeholder="e.g. get fit, learn to box, feel stronger"><span class="err">Tell us your goal in a few words.</span></div>
           <div class="field" data-req><label class="lbl" for="zip">Neighborhood or zip</label><input id="zip" name="zip" type="text" autocomplete="postal-code" maxlength="60" placeholder="e.g. North Park or 92104"><span class="err">Tell us roughly where you are.</span></div>
+          <div class="field" data-req data-group="where"><span class="lbl" id="whereL">Where would you like to train?</span>
+            <div class="chips" role="group" aria-labelledby="whereL">
+              <label class="chip"><input type="checkbox" name="where" value="My home"><span>My home</span></label>
+              <label class="chip"><input type="checkbox" name="where" value="My building's gym"><span>My building's gym</span></label>
+              <label class="chip"><input type="checkbox" name="where" value="Park or beach"><span>Park or beach</span></label>
+              <label class="chip"><input type="checkbox" name="where" value="Coach's space"><span>The coach's own space</span></label>
+            </div><span class="err">Pick at least one.</span></div>
           <div class="field" data-req data-group="days"><span class="lbl" id="daysL">Best days</span>
             <div class="chips" role="group" aria-labelledby="daysL">
               <label class="chip"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
@@ -152,6 +159,12 @@ footer.foot { margin-top: 0; }
             <div class="chips" role="radiogroup" aria-labelledby="fmtL">
               <label class="chip"><input type="radio" name="format" value="1:1"><span>Just me (1:1)</span></label>
               <label class="chip"><input type="radio" name="format" value="With friends (2 to 4)"><span>With 2 to 4 friends</span></label>
+            </div><span class="err">Pick one.</span></div>
+          <div class="field" data-req data-group="often"><span class="lbl" id="oftL">How often do you want to train?</span>
+            <div class="chips" role="radiogroup" aria-labelledby="oftL">
+              <label class="chip"><input type="radio" name="often" value="Once a week"><span>Once a week</span></label>
+              <label class="chip"><input type="radio" name="often" value="Twice a week"><span>Twice a week</span></label>
+              <label class="chip"><input type="radio" name="often" value="3+ times a week"><span>3+ times a week</span></label>
             </div><span class="err">Pick one.</span></div>
           <div class="field" data-req><label class="lbl" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your name.</span></div>
           <div class="row">
