@@ -1,0 +1,33 @@
+# Payment buttons on the /book page. Edit at app.pagescms.org → Prices.
+# Each url is a Stripe Payment Link. Options with an empty url are hidden.
+# Stripe charges whatever the Payment Link is set to; price here is only what the page shows.
+- key: "intro"
+  listed: true
+  label: "First session"
+  detail: "Intro price for new clients, any coach"
+  price: "$99"
+  url: "https://buy.stripe.com/bJefZh6vz4IQ6n31cTdfG00"
+- key: "john-single"
+  listed: false
+  label: "Session with John"
+  detail: "One 60-minute private session"
+  price: "$145"
+  url: "https://buy.stripe.com/bJe4gz9HL4IQ4eVaNtdfG01"
+- key: "john-pack8"
+  listed: false
+  label: "8 sessions with John"
+  detail: "Use within 8 weeks. Best for 2x a week."
+  price: "$1,160"
+  url: "https://buy.stripe.com/5kQ14n2fjb7eaDj6xddfG02"
+- key: "roxana-single"
+  listed: false
+  label: "Session with Roxana"
+  detail: "One 60-minute private session"
+  price: ""
+  url: ""
+- key: "roxana-pack8"
+  listed: false
+  label: "8 sessions with Roxana"
+  detail: "Use within 8 weeks. Best for 2x a week."
+  price: ""
+  url: ""
