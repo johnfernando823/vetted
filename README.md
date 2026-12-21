@@ -12,7 +12,7 @@ The VettedTrain website (vettedtrain.com): a client home page with the "Get matc
 | Old links `/request.html` and `/apply.html` | redirect to the pages above |
 | Settings (form link, contact email, Instagram link) | `_data/settings.yml` (built into `assets/config.js`) |
 | Prices and Stripe links on `/book` | `_data/prices.yml` (built into `assets/config.js`) |
-| "Meet the coaches" cards (hidden until a coach is listed) | `_data/coaches.yml`, photos in `assets/coaches/` |
+| "Meet the coaches" cards (turn on with **Show "Meet the coaches"** in Settings) | `_data/coaches.yml`, photos in `assets/coaches/` |
 | Editor setup for Pages CMS | `.pages.yml` |
 | Form sending, shared by both pages | `assets/signup-form.js` |
 | Google Sheet connector and alert emails | `apps-script/Code.gs` |
