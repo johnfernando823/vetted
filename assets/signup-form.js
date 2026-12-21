@@ -2,7 +2,7 @@
 // A form opts in with data-signup="client_request" or data-signup="coach_application".
 // Every input's name is the key the Google Sheet script expects (see apps-script/Code.gs).
 // Ticked checkboxes that share a name are joined with ", ".
-// Add data-steps to show the form's .step blocks one at a time (home page "Get matched").
+// Add data-steps to show the form's .step blocks one at a time (both sign-up forms).
 (function () {
   var cfg = window.VETTED_CONFIG || {};
   var endpoint = (cfg.formEndpoint || "").trim();
@@ -88,7 +88,8 @@
       // An unanswered optional question can be skipped.
       function label() {
         var s = list[at];
-        next.textContent = s.querySelector("[data-req]") || s.querySelector("input:checked") ? "Continue" : "Skip";
+        var typed = Array.from(s.querySelectorAll("input[type=text], textarea")).some(function (el) { return el.value.trim(); });
+        next.textContent = s.querySelector("[data-req]") || s.querySelector("input:checked") || typed ? "Continue" : "Skip";
       }
 
       function go() {
@@ -113,6 +114,7 @@
         }
         label();
       });
+      form.addEventListener("input", label);
       // Tapping a single-choice answer moves on. Arrow keys (detail 0) only select.
       form.addEventListener("click", function (e) {
         var el = e.target;
