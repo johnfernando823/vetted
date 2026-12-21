@@ -2,6 +2,7 @@
 // A form opts in with data-signup="client_request" or data-signup="coach_application".
 // Every input's name is the key the Google Sheet script expects (see apps-script/Code.gs).
 // Ticked checkboxes that share a name are joined with ", ".
+// Add data-steps to show the form's .step blocks one at a time (home page "Get matched").
 (function () {
   var cfg = window.VETTED_CONFIG || {};
   var endpoint = (cfg.formEndpoint || "").trim();
@@ -38,8 +39,13 @@
     form.addEventListener("change", recheck);
     form.addEventListener("input", recheck);
 
+    var steps = form.hasAttribute("data-steps") ? stepper() : null;
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (btn.disabled) return;
+      // Enter in a text box submits the form; before the last question it means "Continue".
+      if (steps && !steps.isLast()) { steps.next(); return; }
       var first = null;
       form.querySelectorAll("[data-req]").forEach(function (f) {
         var ok = valid(f);
@@ -47,6 +53,7 @@
         if (!ok && !first) first = f;
       });
       if (first) {
+        if (steps) steps.showStepOf(first);
         first.scrollIntoView({ block: "center" });
         var el = first.querySelector("input, select, textarea");
         if (el) el.focus({ preventScroll: true });
@@ -54,6 +61,75 @@
       }
       send();
     });
+
+    function stepper() {
+      var list = Array.from(form.querySelectorAll(".step"));
+      var next = form.querySelector(".next"), back = form.querySelector(".back");
+      var progress = form.querySelector(".progress");
+      var lastOnly = [btn, form.querySelector(".consent")];
+      var at = 0, timer = 0;
+
+      function show(i, focus) {
+        clearTimeout(timer);
+        at = i;
+        var last = i === list.length - 1;
+        list.forEach(function (s, n) { s.hidden = n !== i; });
+        back.hidden = i === 0;
+        next.hidden = last;
+        lastOnly.forEach(function (el) { el.hidden = !last; });
+        progress.querySelector("i").style.width = ((i + 1) / list.length * 100) + "%";
+        progress.querySelector(".count").textContent = (i + 1) + " of " + list.length;
+        label();
+        if (!focus) return;
+        list[i].querySelector(".q").focus({ preventScroll: true });
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: "start" });
+      }
+
+      // An unanswered optional question can be skipped.
+      function label() {
+        var s = list[at];
+        next.textContent = s.querySelector("[data-req]") || s.querySelector("input:checked") ? "Continue" : "Skip";
+      }
+
+      function go() {
+        var ok = true;
+        list[at].querySelectorAll("[data-req]").forEach(function (f) {
+          var v = valid(f);
+          f.classList.toggle("invalid", !v);
+          if (!v) ok = false;
+        });
+        if (ok && at < list.length - 1) show(at + 1, true);
+      }
+
+      next.addEventListener("click", go);
+      back.addEventListener("click", function () { if (at) show(at - 1, true); });
+      form.addEventListener("change", function (e) {
+        var el = e.target;
+        // "Not sure yet" and "None" clear the other ticks, and the other way round.
+        if (el.type === "checkbox" && el.checked) {
+          form.querySelectorAll('input[name="' + el.name + '"]:checked').forEach(function (o) {
+            if (o !== el && (el.hasAttribute("data-solo") || o.hasAttribute("data-solo"))) o.checked = false;
+          });
+        }
+        label();
+      });
+      // Tapping a single-choice answer moves on. Arrow keys (detail 0) only select.
+      form.addEventListener("click", function (e) {
+        var el = e.target;
+        if (el.type !== "radio" || !e.detail || at === list.length - 1) return;
+        clearTimeout(timer);
+        timer = setTimeout(go, 220);
+      });
+
+      form.classList.add("stepping");
+      progress.hidden = false;
+      show(0, false);
+      return {
+        next: go,
+        isLast: function () { return at === list.length - 1; },
+        showStepOf: function (f) { show(list.indexOf(f.closest(".step")), false); }
+      };
+    }
 
     function collect() {
       var fd = new FormData(form);
