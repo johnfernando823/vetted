@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../assets/styles.css?v=5">
-<link rel="stylesheet" href="../assets/forms.css?v=4">
+<link rel="stylesheet" href="../assets/forms.css?v=5">
 <style>
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -58,6 +58,8 @@ section[id] { scroll-margin-top: 16px; }
 .faq details p { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
 
 .match { margin-top: 80px; }
+.match .consent { color: var(--muted); }
+.q + input { margin-top: 8px; }
 .match .wrap { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: start; }
 @media (max-width: 860px) { .match .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 56px; } }
 .match h2.section { font-size: clamp(30px, 5vw, 48px); }
@@ -122,53 +124,114 @@ footer.foot { margin-top: 0; }
     </div>
 
     <div>
-      <form data-signup="coach_application" data-done="coachDone" novalidate>
+      <form data-signup="coach_application" data-steps data-done="coachDone" novalidate>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <fieldset>
-          <legend class="sec-title">About you</legend>
-          <div class="field" data-req><label class="lbl" for="name">Name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your name.</span></div>
-          <div class="row">
-            <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142"><span class="err">Enter a 10-digit phone number.</span></div>
-            <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter an email we can reach you at.</span></div>
+        <fieldset class="stepper">
+          <legend class="sec-title">Apply to join</legend>
+          <div class="progress" hidden><div class="bar"><i></i></div><span class="count" aria-live="polite"></span></div>
+          <div class="step"><div class="field" data-req data-group="disciplines">
+            <h3 class="q" id="disciplinesQ" tabindex="-1">What do you coach?</h3>
+            <p class="hint">Pick all that fit.</p>
+            <div class="choices" role="group" aria-labelledby="disciplinesQ">
+              <label class="choice"><input type="checkbox" name="disciplines" value="Boxing"><span>Boxing</span></label>
+              <label class="choice"><input type="checkbox" name="disciplines" value="Muay Thai"><span>Muay Thai</span></label>
+              <label class="choice"><input type="checkbox" name="disciplines" value="Kickboxing"><span>Kickboxing</span></label>
+              <label class="choice"><input type="checkbox" name="disciplines" value="Strength"><span>Strength</span></label>
+              <label class="choice"><input type="checkbox" name="disciplines" value="Functional"><span>Functional</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="years">
+            <h3 class="q" id="yearsQ" tabindex="-1">How long have you been coaching?</h3>
+            <div class="choices" role="radiogroup" aria-labelledby="yearsQ">
+              <label class="choice"><input type="radio" name="years" value="Under 2"><span>Under 2 years</span></label>
+              <label class="choice"><input type="radio" name="years" value="2 to 4"><span>2 to 4 years</span></label>
+              <label class="choice"><input type="radio" name="years" value="5 to 9"><span>5 to 9 years</span></label>
+              <label class="choice"><input type="radio" name="years" value="10+"><span>10+ years</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="certsQ" tabindex="-1">Any certifications?</h3>
+            <p class="hint">Pick all that fit. Optional for combat coaches.</p>
+            <div class="choices" role="group" aria-labelledby="certsQ">
+              <label class="choice"><input type="checkbox" name="certs" value="Personal training"><span>Personal training</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="Strength and conditioning"><span>Strength and conditioning</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="USA Boxing"><span>USA Boxing</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="Muay Thai or kickboxing"><span>Muay Thai or kickboxing</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="CPR/First Aid"><span>CPR/First Aid</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="Other"><span>Other</span></label>
+              <label class="choice"><input type="checkbox" name="certs" value="None" data-solo><span>None right now</span></label>
+            </div></div></div>
+          <div class="step"><div class="field" data-req>
+            <h3 class="q" id="coachesAtQ" tabindex="-1">Where do you coach now?</h3>
+            <input id="coachesAt" name="coachesAt" type="text" placeholder="Gym name, or independent" aria-labelledby="coachesAtQ"><span class="err" role="alert">Tell us where you coach now.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="areas">
+            <h3 class="q" id="areasQ" tabindex="-1">Which areas will you travel to?</h3>
+            <p class="hint">Pick all that fit.</p>
+            <div class="choices" role="group" aria-labelledby="areasQ">
+              <label class="choice"><input type="checkbox" name="areas" value="Central San Diego"><span>Central San Diego</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="Beaches and La Jolla"><span>Beaches and La Jolla</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="Mission Valley and Kearny Mesa"><span>Mission Valley and Kearny Mesa</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="South Bay"><span>South Bay</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="East County"><span>East County</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="North County coastal"><span>North County coastal</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="North County inland"><span>North County inland</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req>
+            <h3 class="q" id="zipQ" tabindex="-1">What zip code do you travel from?</h3>
+            <p class="hint" id="zipH">We use it to match you with clients nearby.</p>
+            <input id="zip" name="areas" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 92104" aria-labelledby="zipQ" aria-describedby="zipH"><span class="err" role="alert">Enter your zip code.</span></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="radiusQ" tabindex="-1">How far will you travel?</h3>
+            <p class="hint">Optional.</p>
+            <div class="choices" role="radiogroup" aria-labelledby="radiusQ">
+              <label class="choice"><input type="radio" name="radius" value="Up to 5 miles"><span>Up to 5 miles</span></label>
+              <label class="choice"><input type="radio" name="radius" value="Up to 10 miles"><span>Up to 10 miles</span></label>
+              <label class="choice"><input type="radio" name="radius" value="Up to 20 miles"><span>Up to 20 miles</span></label>
+              <label class="choice"><input type="radio" name="radius" value="Anywhere in the county"><span>Anywhere in the county</span></label>
+            </div></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="daysQ" tabindex="-1">Which days are you usually free?</h3>
+            <p class="hint">Pick all that fit. Optional.</p>
+            <div class="choices" role="group" aria-labelledby="daysQ">
+              <label class="choice"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
+              <label class="choice"><input type="checkbox" name="days" value="Weekends"><span>Weekends</span></label>
+            </div></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="timesQ" tabindex="-1">What times are you usually free?</h3>
+            <p class="hint">Pick all that fit. Optional.</p>
+            <div class="choices" role="group" aria-labelledby="timesQ">
+              <label class="choice"><input type="checkbox" name="times" value="Early morning"><span>Early morning</span></label>
+              <label class="choice"><input type="checkbox" name="times" value="Midday"><span>Midday</span></label>
+              <label class="choice"><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
+            </div></div></div>
+          <div class="step"><div class="field" data-req>
+            <h3 class="q" id="rateQ" tabindex="-1">What's your usual rate per session?</h3>
+            <p class="hint" id="rateH">You set your own rate and keep all of it.</p>
+            <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. $90" aria-labelledby="rateQ" aria-describedby="rateH"><span class="err" role="alert">Enter your usual rate.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="insurance">
+            <h3 class="q" id="insuranceQ" tabindex="-1">Do you have liability insurance?</h3>
+            <p class="hint">It's OK if you don't yet. You'll have 30 days from your first client.</p>
+            <div class="choices" role="radiogroup" aria-labelledby="insuranceQ">
+              <label class="choice"><input type="radio" name="insurance" value="Yes"><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="insurance" value="No"><span>No</span></label>
+              <label class="choice"><input type="radio" name="insurance" value="Not yet"><span>Not yet</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="moreQ" tabindex="-1">Anything else we should know?</h3>
+            <p class="hint" id="moreH">Optional.</p>
+            <textarea id="more" name="more" aria-labelledby="moreQ" aria-describedby="moreH"></textarea></div></div>
+          <div class="step">
+            <h3 class="q" tabindex="-1">Last one. How do we reach you?</h3>
+            <div class="field" data-req><label class="lbl" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your name.</span></div>
+            <div class="row">
+              <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142"><span class="err">Enter a 10-digit phone number.</span></div>
+              <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter an email we can reach you at.</span></div>
+            </div>
+            <div class="field"><label class="lbl" for="instagram">Instagram <span class="opt">optional</span></label><input id="instagram" name="instagram" type="text" placeholder="@yourhandle" autocapitalize="off"></div>
           </div>
-          <div class="field"><label class="lbl" for="instagram">Instagram <span class="opt">optional</span></label><input id="instagram" name="instagram" type="text" placeholder="@yourhandle" autocapitalize="off"></div>
-          <div class="field" data-req data-group="disciplines"><span class="lbl" id="discL">Disciplines</span>
-            <div class="chips" role="group" aria-labelledby="discL">
-              <label class="chip"><input type="checkbox" name="disciplines" value="Boxing"><span>Boxing</span></label>
-              <label class="chip"><input type="checkbox" name="disciplines" value="Muay Thai"><span>Muay Thai</span></label>
-              <label class="chip"><input type="checkbox" name="disciplines" value="Kickboxing"><span>Kickboxing</span></label>
-              <label class="chip"><input type="checkbox" name="disciplines" value="Strength"><span>Strength</span></label>
-              <label class="chip"><input type="checkbox" name="disciplines" value="Functional"><span>Functional</span></label>
-            </div><span class="err">Pick at least one.</span></div>
-          <div class="field" data-req><label class="lbl" for="years">Years coaching</label>
-            <select id="years" name="years"><option value="">Choose one</option><option>Under 2</option><option>2 to 4</option><option>5 to 9</option><option>10+</option></select><span class="err">Pick one.</span></div>
-          <div class="field"><label class="lbl" for="certs">Certifications <span class="opt">optional for combat coaches</span></label><input id="certs" name="certs" type="text" placeholder="e.g. NASM CPT, USA Boxing L1"></div>
-          <div class="field" data-req><label class="lbl" for="coachesAt">Where do you coach now?</label><input id="coachesAt" name="coachesAt" type="text" placeholder="Gym name, or independent"><span class="err">Tell us where you coach now.</span></div>
-          <div class="field" data-req><label class="lbl" for="areas">Areas of San Diego you'll travel to</label><input id="areas" name="areas" type="text" placeholder="e.g. North Park, Hillcrest, Mission Beach, 92104"><span class="err">List the areas you'll cover.</span></div>
-          <div class="field" data-req><label class="lbl" for="rate">Your usual rate per session</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. $90" style="max-width:200px"><span class="err">Enter your usual rate.</span></div>
-          <div class="field" data-group="days"><span class="lbl" id="cdaysL">Days you're usually free <span class="opt">optional</span></span>
-            <div class="chips" role="group" aria-labelledby="cdaysL">
-              <label class="chip"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
-              <label class="chip"><input type="checkbox" name="days" value="Weekends"><span>Weekends</span></label>
-            </div></div>
-          <div class="field" data-group="times"><span class="lbl" id="ctimesL">Times you're usually free <span class="opt">optional</span></span>
-            <div class="chips" role="group" aria-labelledby="ctimesL">
-              <label class="chip"><input type="checkbox" name="times" value="Early morning"><span>Early morning</span></label>
-              <label class="chip"><input type="checkbox" name="times" value="Midday"><span>Midday</span></label>
-              <label class="chip"><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
-            </div></div>
-          <div class="field"><label class="lbl" for="radius">How far will you travel? <span class="opt">optional</span></label>
-            <select id="radius" name="radius"><option value="">Choose one</option><option>Up to 5 miles</option><option>Up to 10 miles</option><option>Up to 20 miles</option><option>Anywhere in the county</option></select></div>
-          <div class="field" data-req data-group="insurance"><span class="lbl" id="insL">Do you have liability insurance?</span>
-            <div class="chips" role="radiogroup" aria-labelledby="insL">
-              <label class="chip"><input type="radio" name="insurance" value="Yes"><span>Yes</span></label>
-              <label class="chip"><input type="radio" name="insurance" value="No"><span>No</span></label>
-              <label class="chip"><input type="radio" name="insurance" value="Not yet"><span>Not yet</span></label>
-            </div><span class="err">Pick one.</span></div>
-          <div class="field"><label class="lbl" for="more">Anything else we should know? <span class="opt">optional</span></label><textarea id="more" name="more"></textarea></div>
           <div class="actions">
+            <button class="linkbtn back" type="button" hidden>← Back</button>
+            <button class="btn next" type="button" hidden>Continue</button>
             <button class="btn" type="submit">Apply to join</button>
-            <p class="consent">By sending, you agree to our <a href="../terms/">Terms of Use</a> and <a href="../privacy/">Privacy Policy</a>, and to being contacted by phone, text or email about your request.</p>
+            <p class="consent">By sending, you agree to our <a href="../terms/">Terms of Use</a> and <a href="../privacy/">Privacy Policy</a>, and to being contacted by phone, text or email about your application.</p>
             <span class="err-send" role="alert" hidden></span>
           </div>
         </fieldset>
@@ -193,6 +256,6 @@ footer.foot { margin-top: 0; }
 </footer>
 
 <script src="../assets/config.js?v=9"></script>
-<script src="../assets/signup-form.js?v=5"></script>
+<script src="../assets/signup-form.js?v=7"></script>
 </body>
 </html>
