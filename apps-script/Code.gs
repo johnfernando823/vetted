@@ -324,9 +324,13 @@ function sendAlert(d) {
         '',
         opt('Wants to train', d.train),
         opt('Goal', d.goal),
+        opt('Experience', d.level),
         opt('Area', d.zip),
         opt('Who', d.format),
         opt('When', d.availability),
+        opt('Coach preference', d.coachPref),
+        opt('Injuries / health', d.injuries),
+        opt('OK to text', d.textOk),
         opt('Heard about us', d.heard),
         '',
         'Open the sheet, click their row on the Client Requests tab, then Vetted → Suggest coaches.'
