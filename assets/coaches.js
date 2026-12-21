@@ -1,8 +1,8 @@
 ---
 # Built by Jekyll from _data/coaches.yml. Edit that (or use app.pagescms.org), not this file.
 ---
-// VettedTrain — "Meet the coaches" cards on the home page. The section stays hidden until a coach is listed.
-window.VETTED_COACHES = {{ site.data.coaches | jsonify }};
+// VettedTrain — "Meet the coaches" cards on the home page. The section shows when showCoaches is on in _data/settings.yml and a coach is listed.
+window.VETTED_COACHES = {% if site.data.settings.showCoaches %}{{ site.data.coaches | jsonify }}{% else %}[]{% endif %};
 
 (function () {
   var list = window.VETTED_COACHES || [];
