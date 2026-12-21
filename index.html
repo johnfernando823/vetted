@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="assets/styles.css?v=5">
-<link rel="stylesheet" href="assets/forms.css?v=4">
+<link rel="stylesheet" href="assets/forms.css?v=5">
 <style>
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -63,6 +63,7 @@ section[id] { scroll-margin-top: 16px; }
 @media (max-width: 860px) { .match .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 56px; } }
 .match h2.section { font-size: clamp(30px, 5vw, 48px); }
 .match fieldset { color: var(--ink); }
+.match .consent { color: var(--muted); }
 .match .free { color: var(--muted); font-size: 13px; margin: 0; }
 .match .done { background: var(--surface); color: var(--ink); border-radius: 12px; padding: 28px; }
 .match .done p { margin: 0; }
@@ -137,48 +138,114 @@ footer.foot { margin-top: 0; }
     </div>
 
     <div>
-      <form data-signup="client_request" data-done="clientDone" novalidate>
+      <form data-signup="client_request" data-steps data-done="clientDone" novalidate>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <fieldset>
+        <fieldset class="stepper">
           <legend class="sec-title">Get matched</legend>
-          <div class="field" data-req data-group="train"><span class="lbl" id="trainL">What do you want to train?</span>
-            <div class="chips" role="group" aria-labelledby="trainL">
-              <label class="chip"><input type="checkbox" name="train" value="Boxing"><span>Boxing</span></label>
-              <label class="chip"><input type="checkbox" name="train" value="Muay Thai"><span>Muay Thai</span></label>
-              <label class="chip"><input type="checkbox" name="train" value="Kickboxing"><span>Kickboxing</span></label>
-              <label class="chip"><input type="checkbox" name="train" value="Strength"><span>Strength</span></label>
-              <label class="chip"><input type="checkbox" name="train" value="Functional"><span>Functional</span></label>
-              <label class="chip"><input type="checkbox" name="train" value="Not sure yet"><span>Not sure yet</span></label>
-            </div><span class="err">Pick at least one.</span></div>
-          <div class="field" data-req><label class="lbl" for="goal">Your goal</label><input id="goal" name="goal" type="text" maxlength="200" placeholder="e.g. get fit, learn to box, feel stronger"><span class="err">Tell us your goal in a few words.</span></div>
-          <div class="field" data-req><label class="lbl" for="zip">Neighborhood or zip</label><input id="zip" name="zip" type="text" autocomplete="postal-code" maxlength="60" placeholder="e.g. North Park or 92104"><span class="err">Tell us roughly where you are.</span></div>
-          <div class="field" data-req data-group="days"><span class="lbl" id="daysL">Best days</span>
-            <div class="chips" role="group" aria-labelledby="daysL">
-              <label class="chip"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
-              <label class="chip"><input type="checkbox" name="days" value="Weekends"><span>Weekends</span></label>
-            </div><span class="err">Pick at least one.</span></div>
-          <div class="field" data-req data-group="times"><span class="lbl" id="timesL">Best times</span>
-            <div class="chips" role="group" aria-labelledby="timesL">
-              <label class="chip"><input type="checkbox" name="times" value="Early morning"><span>Early morning</span></label>
-              <label class="chip"><input type="checkbox" name="times" value="Midday"><span>Midday</span></label>
-              <label class="chip"><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
-            </div><span class="err">Pick at least one.</span></div>
-          <div class="field" data-req data-group="format"><span class="lbl" id="fmtL">Who's training?</span>
-            <div class="chips" role="radiogroup" aria-labelledby="fmtL">
-              <label class="chip"><input type="radio" name="format" value="1:1"><span>Just me (1:1)</span></label>
-              <label class="chip"><input type="radio" name="format" value="With friends (2 to 4)"><span>With 2 to 4 friends</span></label>
-            </div><span class="err">Pick one.</span></div>
-          <div class="field" data-req><label class="lbl" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your name.</span></div>
-          <div class="row">
-            <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142"><span class="err">Enter a 10-digit phone number.</span></div>
-            <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter an email we can reach you at.</span></div>
+          <div class="progress" hidden><div class="bar"><i></i></div><span class="count" aria-live="polite"></span></div>
+          <div class="step"><div class="field" data-req data-group="train">
+            <h3 class="q" id="trainQ" tabindex="-1">What do you want to train?</h3>
+            <p class="hint">Pick all that fit.</p>
+            <div class="choices" role="group" aria-labelledby="trainQ">
+              <label class="choice"><input type="checkbox" name="train" value="Boxing"><span>Boxing</span></label>
+              <label class="choice"><input type="checkbox" name="train" value="Muay Thai"><span>Muay Thai</span></label>
+              <label class="choice"><input type="checkbox" name="train" value="Kickboxing"><span>Kickboxing</span></label>
+              <label class="choice"><input type="checkbox" name="train" value="Strength"><span>Strength</span></label>
+              <label class="choice"><input type="checkbox" name="train" value="Functional"><span>Functional</span></label>
+              <label class="choice"><input type="checkbox" name="train" value="Not sure yet" data-solo><span>Not sure yet</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="goal">
+            <h3 class="q" id="goalQ" tabindex="-1">What's your main goal?</h3>
+            <div class="choices" role="radiogroup" aria-labelledby="goalQ">
+              <label class="choice"><input type="radio" name="goal" value="Get fit"><span>Get fit</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Lose weight"><span>Lose weight</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Learn a new skill"><span>Learn a new skill</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Get stronger"><span>Get stronger</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Self-defense"><span>Self-defense</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Stress relief"><span>Stress relief</span></label>
+              <label class="choice"><input type="radio" name="goal" value="Something else"><span>Something else</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="level">
+            <h3 class="q" id="levelQ" tabindex="-1">How much experience do you have?</h3>
+            <div class="choices" role="radiogroup" aria-labelledby="levelQ">
+              <label class="choice"><input type="radio" name="level" value="Brand new"><span>I'm brand new</span></label>
+              <label class="choice"><input type="radio" name="level" value="Some experience"><span>I've trained some</span></label>
+              <label class="choice"><input type="radio" name="level" value="Experienced"><span>I'm experienced</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="format">
+            <h3 class="q" id="formatQ" tabindex="-1">Who's training?</h3>
+            <div class="choices" role="radiogroup" aria-labelledby="formatQ">
+              <label class="choice"><input type="radio" name="format" value="1:1"><span>Just me</span></label>
+              <label class="choice"><input type="radio" name="format" value="With friends (2 to 4)"><span>Me and friends (2 to 4 people)</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="days">
+            <h3 class="q" id="daysQ" tabindex="-1">Which days work best?</h3>
+            <p class="hint">Pick all that fit.</p>
+            <div class="choices" role="group" aria-labelledby="daysQ">
+              <label class="choice"><input type="checkbox" name="days" value="Weekdays"><span>Weekdays</span></label>
+              <label class="choice"><input type="checkbox" name="days" value="Weekends"><span>Weekends</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="times">
+            <h3 class="q" id="timesQ" tabindex="-1">What time of day?</h3>
+            <p class="hint">Pick all that fit.</p>
+            <div class="choices" role="group" aria-labelledby="timesQ">
+              <label class="choice"><input type="checkbox" name="times" value="Early morning"><span>Early morning</span></label>
+              <label class="choice"><input type="checkbox" name="times" value="Midday"><span>Midday</span></label>
+              <label class="choice"><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="coachPref">
+            <h3 class="q" id="coachPrefQ" tabindex="-1">Any coach preference?</h3>
+            <div class="choices" role="radiogroup" aria-labelledby="coachPrefQ">
+              <label class="choice"><input type="radio" name="coachPref" value="No preference"><span>No preference</span></label>
+              <label class="choice"><input type="radio" name="coachPref" value="Female coach"><span>I'd like a female coach</span></label>
+              <label class="choice"><input type="radio" name="coachPref" value="Male coach"><span>I'd like a male coach</span></label>
+            </div><span class="err" role="alert">Pick one.</span></div></div>
+          <div class="step"><div class="field" data-req data-group="injuries">
+            <h3 class="q" id="injuriesQ" tabindex="-1">Any injuries or health concerns?</h3>
+            <p class="hint">Pick all that fit. We only use this to match you with the right coach.</p>
+            <div class="choices" role="group" aria-labelledby="injuriesQ">
+              <label class="choice"><input type="checkbox" name="injuries" value="None" data-solo><span>No, I'm good to go</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Knee, hip or ankle"><span>Knee, hip or ankle</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Back or neck"><span>Back or neck</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Shoulder, elbow or wrist"><span>Shoulder, elbow or wrist</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Heart or breathing"><span>Heart or breathing</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Other, ask me"><span>Something else</span></label>
+              <label class="choice"><input type="checkbox" name="injuries" value="Prefer to discuss" data-solo><span>I'd rather talk about it</span></label>
+            </div><span class="err" role="alert">Pick at least one.</span></div></div>
+          <div class="step"><div class="field" data-req>
+            <h3 class="q" id="zipQ" tabindex="-1">Where in San Diego are you?</h3>
+            <p class="hint" id="zipH">A zip code helps us find the closest coach.</p>
+            <input id="zip" name="zip" type="text" autocomplete="postal-code" maxlength="60" placeholder="e.g. 92104 or North Park" aria-labelledby="zipQ" aria-describedby="zipH"><span class="err" role="alert">Tell us roughly where you are.</span></div></div>
+          <div class="step"><div class="field">
+            <h3 class="q" id="heardQ" tabindex="-1">How did you hear about us?</h3>
+            <p class="hint">Optional.</p>
+            <div class="choices" role="radiogroup" aria-labelledby="heardQ">
+              <label class="choice"><input type="radio" name="heard" value="Instagram"><span>Instagram</span></label>
+              <label class="choice"><input type="radio" name="heard" value="Google"><span>Google</span></label>
+              <label class="choice"><input type="radio" name="heard" value="Thumbtack"><span>Thumbtack</span></label>
+              <label class="choice"><input type="radio" name="heard" value="Friend"><span>Friend</span></label>
+              <label class="choice"><input type="radio" name="heard" value="Event"><span>Event</span></label>
+              <label class="choice"><input type="radio" name="heard" value="Other"><span>Other</span></label>
+            </div></div></div>
+          <div class="step">
+            <h3 class="q" tabindex="-1">Last one. Where should we send your match?</h3>
+            <div class="field" data-req><label class="lbl" for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err">Enter your name.</span></div>
+            <div class="row">
+              <div class="field" data-req data-phone><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142"><span class="err">Enter a 10-digit phone number.</span></div>
+              <div class="field" data-req><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err">Enter an email we can reach you at.</span></div>
+            </div>
+            <div class="field" data-req data-group="textOk"><span class="lbl" id="textL">OK to text you about your request?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="textL">
+                <label class="chip"><input type="radio" name="textOk" value="Yes"><span>Yes, text me</span></label>
+                <label class="chip"><input type="radio" name="textOk" value="No"><span>No, call or email</span></label>
+              </div><span class="err">Pick one.</span></div>
           </div>
-          <div class="field"><label class="lbl" for="heard">How did you hear about us? <span class="opt">optional</span></label>
-            <select id="heard" name="heard"><option value="">Choose one</option><option>Instagram</option><option>Google</option><option>Thumbtack</option><option>Friend</option><option>Event</option><option>Other</option></select></div>
           <div class="actions">
+            <button class="linkbtn back" type="button" hidden>← Back</button>
+            <button class="btn next" type="button" hidden>Continue</button>
             <button class="btn" type="submit">Get matched</button>
             <span class="free">Free to ask. No commitment.</span>
-            <p class="consent">By sending, you agree to our <a href="terms/">Terms of Use</a> and <a href="privacy/">Privacy Policy</a>, and to being contacted by phone, text or email about your request.</p>
+            <p class="consent">By sending, you agree to our <a href="terms/">Terms of Use</a> and <a href="privacy/">Privacy Policy</a>, and to being contacted by phone or email about your request, and by text if you said yes to texts. Message and data rates may apply; reply STOP to stop texts.</p>
             <span class="err-send" role="alert" hidden></span>
           </div>
         </fieldset>
@@ -203,7 +270,7 @@ footer.foot { margin-top: 0; }
 </footer>
 
 <script src="assets/config.js?v=9"></script>
-<script src="assets/signup-form.js?v=5"></script>
+<script src="assets/signup-form.js?v=6"></script>
 <script src="assets/coaches.js?v=5"></script>
 </body>
 </html>
