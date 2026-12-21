@@ -72,30 +72,25 @@ Every new client request or coach application emails the sheet's owner. To email
 
 
 ### 4. Take bookings: waiver and payment (`/book`)
-When a client is ready to book, text them **vettedtrain.com/book/**. They sign the waiver, which saves to the **Waivers** tab, emails them a copy, emails you an alert, and fills in *Waiver signed* on their *Client Requests* row. Then they see payment buttons.
+When a client is ready to book, text them their link, e.g. **vettedtrain.com/book/?pay=single-135**. They sign the waiver, which saves to the **Waivers** tab, emails them a copy, emails you an alert, and fills in *Waiver signed* on their *Client Requests* row. Then they see payment buttons.
 
-**Pricing:** coaches choose their rate and keep 100% of it. Clients pay the rate plus a 22% booking fee, rounded to the nearest $5. New clients can get a $99 first session with any coach; VettedTrain covers the gap.
+**Pricing:** coaches choose their rate and keep 100% of it. Clients pay the rate plus a flat $15 booking fee per session. For packages of 4 or more sessions, paid upfront, the fee drops to $10 per session.
 
-| Coach rate | Client pays (single) | 8-pack (8 × single) | VettedTrain keeps per session, after Stripe's ~3% |
-| --- | --- | --- | --- |
-| $60 | $75 | $600 | ~$13 |
-| $70 | $85 | $680 | ~$12 |
-| $75 | $90 | $720 | ~$12 |
-| $80 | $100 | $800 | ~$17 |
-| $85 | $105 | $840 | ~$17 |
-| $90 | $110 | $880 | ~$17 |
-| $100 | $120 | $960 | ~$16 |
-| $110 | $135 | $1,080 | ~$21 |
-| $120 | $145 | $1,160 | ~$20 |
-| $130 | $160 | $1,280 | ~$25 |
-| $150 | $185 | $1,480 | ~$29 |
+| Coach rate | Single session | 4-session pack | VettedTrain keeps, single (after Stripe's ~3%) | VettedTrain keeps, per pack session |
+| --- | --- | --- | --- | --- |
+| $100 | $115 | $440 | ~$11 | ~$7 |
+| $110 | $125 | $480 | ~$11 | ~$6 |
+| $120 | $135 | $520 | ~$11 | ~$6 |
+| $130 | $145 | $560 | ~$10 | ~$6 |
+| $135 | $150 | $580 | ~$10 | ~$6 |
+| $140 | $155 | $600 | ~$10 | ~$6 |
 
 **Turn on payments (once):**
 1. Create a free account at stripe.com and connect your bank account.
-2. **Stripe Dashboard → Payment Links → New**: one *First session* link at $99, then a single-session and an 8-pack link for each coach, priced from the table above. Under *After payment*, you can set the confirmation page to `https://vettedtrain.com/`.
+2. **Stripe Dashboard → Payment Links → New**: a single-session link and a 4-pack link for each coach rate, priced from the table above. Give each link two line items: the coach's rate and the booking fee. Under *After payment*, you can set the confirmation page to `https://vettedtrain.com/`.
 3. Paste each link into **Prices** at app.pagescms.org (or `_data/prices.yml`), and set the price to match. Options with an empty `url` are hidden; with none set, clients see "We'll text you a payment link."
 
-**Send one option:** add `?pay=` and the option's key, e.g. `vettedtrain.com/book/?pay=john-pack8`. Without `?pay=`, the page shows only the First session offer.
+**Send one option:** add `?pay=` and the option's key, e.g. `vettedtrain.com/book/?pay=pack4-135`. Always include it: without `?pay=`, clients see "We'll text you a payment link" instead of a button.
 **Returning clients** can tap "Already signed before? Skip to payment."
 
 **After changing `Code.gs`** (this update adds the Waivers tab): paste it into Apps Script, Save, then **Deploy → Manage deployments → Edit → New version → Deploy**.
