@@ -1,0 +1,8 @@
+# GitHub Pages builds the site with Jekyll so the content in _data/ (edited at app.pagescms.org)
+# fills in the pages. Everything else is published as-is.
+exclude:
+  - README.md
+  - apps-script
+  - "*-desk.png"
+  - "*-phone.png"
+  - "*-phone-done.png"

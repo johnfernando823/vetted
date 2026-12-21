@@ -1,14 +1,8 @@
-// VettedTrain — "Meet the coaches" cards on the home page.
-// The section stays hidden until at least one coach is listed here. Only list real coaches on
-// VettedTrain who have agreed to be shown. Put photos in assets/coaches/ (square, about 600×600).
-//
-// Copy this block for each coach and fill it in:
-//   { photo: "assets/coaches/first-last.jpg", name: "First name", specialty: "Boxing", line: "One sentence about how they coach." },
-// No photo yet? Leave photo as "" and the card shows their initials. No line yet? Leave it as "".
-window.VETTED_COACHES = [
-  { photo: "", name: "John Fernando", specialty: "Boxing · Muay Thai · Strength", line: "5 years coaching." },
-  { photo: "", name: "Roxana Said", specialty: "Boxing", line: "" }
-];
+---
+# Built by Jekyll from _data/coaches.yml. Edit that (or use app.pagescms.org), not this file.
+---
+// VettedTrain — "Meet the coaches" cards on the home page. The section stays hidden until a coach is listed.
+window.VETTED_COACHES = {{ site.data.coaches | jsonify }};
 
 (function () {
   var list = window.VETTED_COACHES || [];

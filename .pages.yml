@@ -1,0 +1,73 @@
+# Pages CMS (app.pagescms.org): lets you edit the site's content in a simple form, no code.
+media:
+  input: assets/coaches
+  output: assets/coaches
+content:
+  - name: coaches
+    label: Coaches
+    type: file
+    path: _data/coaches.yml
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: specialty
+        label: What they coach
+        description: "e.g. Boxing · Muay Thai · Strength"
+        type: string
+      - name: line
+        label: One line about them
+        description: Optional. One sentence about how they coach.
+        type: string
+      - name: photo
+        label: Photo
+        description: Square, about 600×600. Leave empty to show their initials.
+        type: image
+  - name: prices
+    label: Prices
+    type: file
+    path: _data/prices.yml
+    list: true
+    fields:
+      - name: label
+        label: Button title
+        type: string
+        required: true
+      - name: detail
+        label: Small print under the title
+        type: string
+      - name: price
+        label: Price shown
+        description: "e.g. $145. Stripe charges what the payment link is set to, so keep them matching."
+        type: string
+      - name: url
+        label: Stripe payment link
+        description: Leave empty to hide this option.
+        type: string
+      - name: key
+        label: Short code for texting
+        description: "Text clients vettedtrain.com/book/?pay=THIS-CODE to show only this option. Lowercase, no spaces."
+        type: string
+        required: true
+      - name: listed
+        label: Show to everyone on /book
+        description: When off, it only shows with its ?pay= link.
+        type: boolean
+  - name: settings
+    label: Settings
+    type: file
+    path: _data/settings.yml
+    fields:
+      - name: contactEmail
+        label: Contact email
+        type: string
+      - name: instagramUrl
+        label: Instagram link
+        description: Leave empty to hide the footer's Instagram link.
+        type: string
+      - name: formEndpoint
+        label: Form connection (Google Apps Script URL)
+        description: Don't change unless you redeployed the Apps Script. Empty switches the forms off.
+        type: string

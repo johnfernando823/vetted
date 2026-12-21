@@ -1,0 +1,17 @@
+# Payment buttons on the /book page. Edit at app.pagescms.org → Prices.
+# Each url is a Stripe Payment Link. Options with an empty url are hidden.
+# Stripe charges whatever the Payment Link is set to; price here is only what the page shows.
+# Price = the coach's rate + $15 per session, or + $10 per session for packages of 4 or more.
+# Codes are named by coach rate, so coaches with the same rate share links.
+- key: "single-135"
+  listed: false
+  label: "Single session"
+  detail: "One 60-minute private session"
+  price: "$150"
+  url: "https://buy.stripe.com/5kQ14n6vz1wE3aRg7NdfG04"
+- key: "pack4-135"
+  listed: false
+  label: "4-session pack"
+  detail: "Four 60-minute private sessions, paid upfront"
+  price: "$580"
+  url: "https://buy.stripe.com/3cIeVd6vzb7e9zfbRxdfG05"

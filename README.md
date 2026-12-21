@@ -10,14 +10,25 @@ The VettedTrain website (vettedtrain.com): a client home page with the "Get matc
 | Booking page: client waiver, then Stripe payment (`/book`, sent to clients by text, not linked from the site) | `book/index.html`, `assets/book.js` |
 | Coach agreement, signed online by approved coaches (`/coaches/agreement`, sent by text, not linked from the site) | `coaches/agreement/index.html` |
 | Old links `/request.html` and `/apply.html` | redirect to the pages above |
-| Settings (form link, contact email, Instagram link) | `assets/config.js` |
-| "Meet the coaches" cards (hidden until a coach is listed) | `assets/coaches.js` |
+| Settings (form link, contact email, Instagram link) | `_data/settings.yml` (built into `assets/config.js`) |
+| Prices and Stripe links on `/book` | `_data/prices.yml` (built into `assets/config.js`) |
+| "Meet the coaches" cards (hidden until a coach is listed) | `_data/coaches.yml`, photos in `assets/coaches/` |
+| Editor setup for Pages CMS | `.pages.yml` |
 | Form sending, shared by both pages | `assets/signup-form.js` |
 | Google Sheet connector and alert emails | `apps-script/Code.gs` |
 
 No client or coach data is stored in this repo. Sign-ups go to the **Vetted Sign-ups** Google Sheet: coach applications on the *Applications* tab, client requests on the *Client Requests* tab. The script writes each answer under the column with the matching header and adds any missing header to row 1, so changing the forms doesn't shift columns.
 
 **Wording rules for the site:** VettedTrain is a referral agency and coaches are independent. Never say "hire", "employ", "our staff" or "work for us"; say "join" or "apply" and "coaches on VettedTrain". Coaches set their own rates, hours and clients. No coach rates or fees on the client page. No made-up testimonials, review counts or client numbers.
+
+## Edit the site yourself (no code)
+Go to **app.pagescms.org**, sign in with GitHub, and open **johnfernando823/vetted** (branch `main`). You'll see:
+
+- **Coaches**: add, remove or reorder coach cards, and upload their photos.
+- **Prices**: the payment buttons on `/book` (title, price shown, Stripe link, texting code).
+- **Settings**: contact email, Instagram link, form connection.
+
+Click **Save**. The live site updates in about a minute. Every save is kept in GitHub's history, so any change can be undone.
 
 ## Setup
 
@@ -41,7 +52,7 @@ Once DNS has spread, tick **Enforce HTTPS** on the Pages settings page.
 2. **Extensions → Apps Script.** Delete the sample code, paste in everything from `apps-script/Code.gs`, and click **Save**.
 3. **Deploy → New deployment.** Click the gear and choose **Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**. Click **Deploy** and approve the permissions. Google warns that the app isn't verified: click **Advanced → Go to project**. It's your own script.
 4. Copy the **Web app URL** (ends in `/exec`).
-5. Paste it into `assets/config.js` as `formEndpoint`.
+5. Paste it into **Settings → Form connection** at app.pagescms.org (or `formEndpoint` in `_data/settings.yml`).
 
 Each application becomes a row with status **New**, plus empty columns you fill in as you vet the coach: intro call, background check, certs, insurance, trial session.
 
@@ -77,7 +88,7 @@ When a client is ready to book, text them their link, e.g. **vettedtrain.com/boo
 **Turn on payments (once):**
 1. Create a free account at stripe.com and connect your bank account.
 2. **Stripe Dashboard → Payment Links → New**: a single-session link and a 4-pack link for each coach rate, priced from the table above. Give each link two line items: the coach's rate and the booking fee. Under *After payment*, you can set the confirmation page to `https://vettedtrain.com/`.
-3. Paste each link into `payments` in `assets/config.js`, and set `price` to match. Options with an empty `url` are hidden; with none set, clients see "We'll text you a payment link."
+3. Paste each link into **Prices** at app.pagescms.org (or `_data/prices.yml`), and set the price to match. Options with an empty `url` are hidden; with none set, clients see "We'll text you a payment link."
 
 **Send one option:** add `?pay=` and the option's key, e.g. `vettedtrain.com/book/?pay=pack4-135`. Always include it: without `?pay=`, clients see "We'll text you a payment link" instead of a button.
 **Returning clients** can tap "Already signed before? Skip to payment."
@@ -91,4 +102,4 @@ Each week: check Stripe for payments, then pay coaches their rate by bank transf
 2. Intro call, then a trial session and a background check (VettedTrain pays). Certifications are optional for combat coaches. They can start once the check clears and they've signed; CPR/First Aid and their own liability insurance are due within 30 days of their first session. Until insurance is in, give them only lower-risk sessions (strength, pads, no sparring). Tick each column as you go.
 3. Text them **vettedtrain.com/coaches/agreement/**. Signing saves to the **Coach Agreements** tab, emails them a copy, and marks *Agreement signed* on their Applications row.
 4. Get a W-9 (irs.gov/forms-pubs/about-form-w-9) and a square photo. Set their Status to **Approved**.
-5. Add them to `assets/coaches.js` (photo in `assets/coaches/`).
+5. Add them under **Coaches** at app.pagescms.org (with their photo), and their payment links under **Prices**.

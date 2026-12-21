@@ -1,0 +1,10 @@
+# "Meet the coaches" cards on the home page. Edit at app.pagescms.org → Coaches.
+# Only list real coaches on VettedTrain who have agreed to be shown.
+- name: "John Fernando"
+  specialty: "Boxing · Muay Thai · Strength"
+  line: "5 years coaching."
+  photo: ""
+- name: "Roxana Said"
+  specialty: "Boxing"
+  line: ""
+  photo: ""
