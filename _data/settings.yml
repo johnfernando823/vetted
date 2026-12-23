@@ -5,4 +5,4 @@ formEndpoint: "https://script.google.com/macros/s/AKfycbyH2XCNgKXunmnPq2H2Yof76q
 contactEmail: "team@vettedtrain.com"
 instagramUrl: "https://www.instagram.com/vettedtrain/"
 # Show the "Meet the coaches" section on the home page. The cards themselves are in coaches.yml.
-showCoaches: false
+showCoaches: true
