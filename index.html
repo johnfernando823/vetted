@@ -41,14 +41,24 @@ section[id] { scroll-margin-top: 16px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .tags li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
 
-.coach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 26px; }
-.coach { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.coach img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--accent-soft); }
-.coach div { padding: 16px 18px 18px; }
-.coach .eyebrow { margin: 0 0 4px; }
-.coach h3 { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0 0 4px; }
-.coach .line { margin: 0; color: var(--muted); font-size: 14px; }
-.coach .initials { display: grid; place-items: center; aspect-ratio: 1; background: var(--band); color: var(--brass-light); font-family: var(--display); font-weight: 800; font-stretch: 90%; font-size: clamp(48px, 9vw, 72px); letter-spacing: 0.02em; }
+.coaches-lede { max-width: 54ch; text-wrap: balance; }
+.coach-grid { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+.coach { flex: 0 1 calc((100% - 40px) / 3); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+@media (max-width: 900px) { .coach { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .coach { flex-basis: 100%; } }
+.coach-top { position: relative; aspect-ratio: 2 / 1; background: var(--band); overflow: hidden; }
+.has-photos .coach-top { aspect-ratio: 1; }
+.coach-top img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.coach .initials { position: absolute; right: 16px; bottom: 12px; color: var(--brass-light); font-family: var(--display); font-weight: 900; font-stretch: 80%; font-size: 92px; line-height: .8; letter-spacing: -0.03em; user-select: none; }
+.coach .years { position: absolute; left: 18px; top: 18px; background: var(--brass-light); color: var(--ink); font: 600 13px var(--body); padding: 6px 11px; border-radius: 999px; }
+.coach-body { padding: 20px 20px 22px; }
+.coach h3 { font-family: var(--display); font-weight: 800; font-stretch: 92%; font-size: 23px; line-height: 1.1; margin: 0 0 12px; }
+.coach .skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.coach .skills li { background: var(--accent-soft); border-radius: 6px; padding: 4px 9px; font-size: 13px; }
+.coach .area { margin: 16px 0 0; font-weight: 600; font-size: 14.5px; }
+.coach .line { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.coach .skills + .line { margin-top: 16px; }
+.coaches-cta { margin: 28px 0 0; }
 
 .faq { margin-top: 22px; border-top: 1px solid var(--line); max-width: 760px; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -115,7 +125,9 @@ footer.foot { margin-top: 0; }
   <section class="sec gutter" id="coaches" hidden><div class="wrap">
     <p class="eyebrow">Meet the coaches</p>
     <h2 class="section">Hand-picked, every one</h2>
+    <p class="lede coaches-lede">Tell us your goal, area and schedule, and we'll match you with the right one.</p>
     <div class="coach-grid" id="coachGrid"></div>
+    <p class="coaches-cta"><a class="btn" href="#match">Get matched</a></p>
   </div></section>
 
   <section class="sec gutter" id="faq"><div class="wrap">
@@ -271,6 +283,6 @@ footer.foot { margin-top: 0; }
 
 <script src="assets/config.js?v=9"></script>
 <script src="assets/signup-form.js?v=6"></script>
-<script src="assets/coaches.js?v=6"></script>
+<script src="assets/coaches.js?v=7"></script>
 </body>
 </html>

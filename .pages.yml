@@ -17,9 +17,17 @@ content:
         label: What they coach
         description: "e.g. Boxing · Muay Thai · Strength"
         type: string
+      - name: years
+        label: Years coaching
+        description: "Optional. e.g. 10+ years"
+        type: string
+      - name: areas
+        label: Where they coach
+        description: "Optional. e.g. North County"
+        type: string
       - name: line
         label: One line about them
-        description: Optional. One sentence about how they coach.
+        description: Optional. When they're free, or how they coach.
         type: string
       - name: photo
         label: Photo
