@@ -15,3 +15,15 @@
   detail: "Four 60-minute private sessions, paid upfront"
   price: "$580"
   url: "https://buy.stripe.com/3cIeVd6vzb7e9zfbRxdfG05"
+- key: "single-100"
+  listed: false
+  label: "Single session"
+  detail: "One 60-minute private session"
+  price: "$115"
+  url: "https://buy.stripe.com/9B6eVdcTXejq9zfcVBdfG06"
+- key: "pack4-100"
+  listed: false
+  label: "4-session pack"
+  detail: "Four 60-minute private sessions, paid upfront"
+  price: "$440"
+  url: "https://buy.stripe.com/7sYbJ18DH6QY3aR7BhdfG07"
